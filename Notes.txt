@@ -1,0 +1,59 @@
+# What is NoSQL?
+NoSQL = Not Only SQL
+
+- Why was it needed?
+Traditional relational databases are excellent, but some modern applications have:
+
+huge volumes of data
+rapidly changing data structures
+distributed systems
+high scalability requirements
+semi-structured/unstructured data
+
+# Difference between SQL and No-SQL
+Traditional SQL                     
+      ↓
+Tables → Rows → Columns
+      ↓
+Fixed Schema
+      ↓
+Vertical scaling traditionally common
+
+(i) In SQL, data was organized in the form of tables. So the structure is:
+    Database → Tables → Rows → Columns
+Table → collection of related data
+Row → one record
+Column → one attribute/field
+
+(ii) Fixed Schema
+In SQL, we generally define the structure before inserting the data.
+The database expects every record to follow that structure.
+So if we want to add.
+    skills = ["Python", "SQL", "ML"]
+You would typically need to modify the table using ALTER command.
+That's why we call SQL schema-based/ schema on write
+
+Simple idea:
+    First decide the structure → then store the data.
+
+(iii) Vertical Scaling
+Suppose your SQL server is running on this server:
+        DATABASE
+           │
+      ┌────┴─────┐
+      │ Server   │
+      │ 8 GB RAM │
+      │ 4 CPU    │
+      └──────────┘
+Now your application become huge.
+One approach would be to upgrade the same server more powerful:
+        DATABASE
+           │
+      ┌────┴───────┐
+      │ Bigger     │
+      │ Server     │
+      │ 64 GB RAM  │
+      │ 32 CPU     │
+      └────────────┘
+This is known as Vertical Scaling (scale up)
+    Make one machine more powerful
