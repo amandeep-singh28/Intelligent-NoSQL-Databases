@@ -173,3 +173,75 @@ Structured + relationships + transactions
 - When would you choose NoSQL?
 Flexible + Huge Scale + Distributed Data
 
+# Advantages & Limitations of NoSQL
+- Advantages
+(i) Flexible Schema
+
+(ii) Horizontal Scalability
+NoSQL systems are commonly designed to distribute data across multiple machines.
+
+(iii) Handles Large-Scale Data
+NoSQL databases are commonly used where applications generate:
+* huge amounts of data *
+* rapidly changing data *
+* distributed workloads *
+
+This is one reason NoSQL became important alongside the growth of large-scale applications.
+
+- Disadvantages
+NoSQL isn't automatically better than SQL
+(i) Complex relationships can be difficult
+* SQL is mainly designed to handle relationships between tables.
+* So when we have a complex relationship query, SQL makes it comparatively easy to write using JOINs, GROUP BY, Window Functions, Subqueries, CTEs, and similar features.
+* NoSQL can also handle complex relationships, so it is wrong to say that NoSQL cannot handle them.
+* But in NoSQL, we may have to use embedding, referencing, denormalization, and similar approaches.
+* Because of this, for complex relationship based queries, we may have to think more about how the data is stored and how we will access it.
+* So the query can become less straightforward compared to SQL, especially when many entities are involved.
+
+# In Short
+SQL means complex relationships are easier to query
+NoSQL means complex relationships are possible, but data modeling and query planning require more thinking
+
+(ii) Data Duplication
+The same information is stored in more than one place. This commonly happens in NoSQL because of denormalization or embedding.
+
+For example:-
+- IN SQL
+Suppose we have a product:
+    Product:
+        ID = 101
+        Name = Laptop
+        Price = 50,000
+Now, in SQL what we can do, We can store that row inside the product table.
+
+Then in orders we can connect that table:
+    Order 1 → product_id = 101
+    Order 2 → product_id = 101
+    Order 3 → product_id = 101
+
+As you can see, we have only one copy of the data in the Product table i.e for *Laptop*.
+
+- BUT IN NOSQL 
+Instead of keeping the product separately, we might put the product information inside each orders:
+    Order 1
+    → iPhone
+    → ₹80,000
+
+    Order 2
+    → iPhone
+    → ₹80,000
+
+    Order 3
+    → iPhone
+    → ₹80,000
+
+Now iPhone information is stored 3 times. That's Data Duplication.
+
+(iii) Indexes Have a Cost
+* Indexes improve query/search performance because the database can find data faster.
+* But indexes also require extra storage.
+* Whenever data is inserted, updated, or deleted, the related index may also need to be updated.
+* Therefore, having too many indexes can increase the cost of write operations.
+
+# In Short:
+Index → Faster reads ⚡ but more storage + more maintenance + slower writes
