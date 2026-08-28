@@ -57,3 +57,65 @@ One approach would be to upgrade the same server more powerful:
       └────────────┘
 This is known as Vertical Scaling (scale up)
     Make one machine more powerful
+
+    NoSQL
+      ↓
+Flexible data models
+      ↓
+Distributed architecture
+      ↓
+Horizontal scalability
+
+(i) But NoSQL takes a different approach. Instead of forcing everything into tables, NoSQL can use different data models. For example: MongoDB stores documents:
+{
+  "student_id": 101,
+  "name": "Aman",
+  "age": 21,
+  "course": "CSE",
+  "skills": ["Python", "SQL", "ML"]
+}
+Another structure could have:
+{
+  "student_id": 102,
+  "name": "Rahul",
+  "course": "ECE",
+  "projects": 5
+}
+The two documents don't necessarily have exactly the same fields.
+That's waht flexible data models/schema flexibility means.
+
+(ii) Distributed architecture
+Instead of keeping everything on one powerful machine
+              Database
+                 │
+            ┌────┴────┐
+            │ Server  │
+            └─────────┘
+NoSQL systems can distribute dat across multiple machines.
+                 Database
+                    │
+       ┌────────────┼────────────┐
+       ↓            ↓            ↓
+   Server 1      Server 2      Server 3
+     Data A        Data B        Data C
+
+This becomes extra useful when dealing with massive amounts of data and huge number of users.
+
+(iii) Horizontal scalability
+Now imagine traffic increases:
+BIGGER SERVER
+      ↑
+      ↑
+   Scale Up
+We can add more machines:
+  Server 1
+      │
+  Server 2
+      │
+  Server 3
+      │
+  Server 4
+      │
+  Server 5
+This is Horizontal scaling (scale out)
+    Add more machines to the system.
