@@ -245,3 +245,34 @@ Now iPhone information is stored 3 times. That's Data Duplication.
 
 # In Short:
 Index → Faster reads ⚡ but more storage + more maintenance + slower writes
+
+# CAP Theorem
+It is a principle about distributed systems.
+CAP stands for:
+    C - Consistency
+    A - Availability
+    P - Partition Tolerance
+
+- Consistency (C)
+Every Server should show SAME latest data
+
+- Availability (A)
+Every request should receive SOME response even during failures
+(It means that if the request has reached to the server, then the server has to repond it - Chahe tum latest data mt dikhao, bhale he purana dikhado)
+
+- Partition Tolerance (P)
+System continues working even if networks breaks between servers.
+(There are two branches - Delhi and Mumbai, now there connection has broken. So what it means is they will not able to contact with each other and also the results they will not able to give -> So Partition Tolerance is dead. So our system must have that much of Partition Tolerance that in case even if every branch is fallen apart than the system must able to respond)
+
+* In a distributed database/ system, you can gurantee only two out of these THREE at the same time. *
+
+(i) Consistency + Partition Tolerance
+Availability cannot be available all the time but there is gurantee of this that even if it is not available than it will not show wrong balance. This can create a huge problem.
+So in those conditions it will not give the data. So Consistency matters a lot
+
+(ii) Availability + Partition Tolerance
+Youtube - Whenever a post is posted on social platforms. Now for example, in your dashboard it is showing 100 likes, but publicly it is 50 likes.
+So this means that Consistency is not playing much role, but the Availability is there so it is saying i will give some of the data.
+
+Note:-
+Only CP, AP would exist. CA will not exist because it means that Partition Tolerance is zero - Servers are not talking to each other(Than how can you get the Consistency and Availability together - This is not possible).
