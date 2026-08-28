@@ -119,3 +119,57 @@ We can add more machines:
   Server 5
 This is Horizontal scaling (scale out)
     Add more machines to the system.
+
+# SQL Vs NoSQL
+SQL datbases primarily stored the data in the form of tables which has a fixed schema. For example:
+
+CUSTOMERS
+ID | Name  | Age | City
+---|-------|-----|------
+1  | Aman  | 22  | Delhi
+2  | Raj   | 25  | Punjab
+Examples include: MySQL, PostgreSQL, Oracle, SQL Server
+
+But NoSQL Databases
+    - Uses non relational data models such as
+        Key-Value
+        Document
+        Column-Oriented
+        Graph
+MongoDB → Document-oriented NoSQL database.
+
+- The big difference between SQL and NoSQL is the Schema itself
+Because in SQL you might define this structure
+
+Students(Table)
+Age
+Name
+email
+Every row will follow this structure
+
+But in MongoDB:
+One Document could have some other attributes and Another Document could have some other. It doesn't rely on the schema
+* Document 1 * 
+{
+    name: "Amandeep",
+    age: 22,
+    email: "aman@gmail.com"
+}
+
+* Document 2 *
+{
+    name: "Raj",
+    age: 24,
+    email: "raj@gmail.com",
+    skills: ["Python", "MongoDB"],
+    address: {
+        city: "Delhi"
+    }
+}
+
+- When would you choose SQL?
+Structured + relationships + transactions
+
+- When would you choose NoSQL?
+Flexible + Huge Scale + Distributed Data
+
