@@ -415,3 +415,54 @@ Here:
     Inside collections there are -> Documents
     And inside Documents there are -> Fields
 
+- Databases
+A database contains collections
+For example:
+    use e_commerce
+
+- Collection
+A collection is roughly comparable to a table in SQL
+For example:
+    db.createCollection("customers")
+    db.createCollection("products")
+    db.createCollection("orders")
+    db.createCollection("payments")
+
+- Document
+A document is the actual data stored inside a collection
+For example:
+{
+    cid: 101,
+    cname: "Amandeep",
+    email: "aman@gmail.com",
+    phoneno: 1234,
+    address: {
+        city: "Haridwar",
+        state: "Uttarakhand",
+        pincode: 249403
+    }
+}
+
+One document can contain:
+    - normal fields
+    - nested Documents
+    - arrays
+
+- Field
+Inside a document:
+{
+    name: "Amandeep",
+    age: 22
+}
+We have:
+    name -> field
+    age -> field
+
+So:
+    Database
+       ↓
+    Collection
+       ↓
+    Document
+       ↓
+    Field
