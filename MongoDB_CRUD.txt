@@ -177,3 +177,74 @@ db.students.find({
         $ne : 22
     }
 })
+
+# Multiple Conditions
+- Find students who are CSE and have marks greater than 80
+db.students.find({
+    "branch" : "CSE",
+    "marks" : {
+        $gt : 80
+    }
+})
+
+MongoDB interprets this as:
+    branch = CSE
+        AND
+    marks > 80
+
+# Nested fields - Important
+Suppose a document looks like:
+{
+    name: "Aman",
+    age: 22,
+    address: {
+        city: "Delhi",
+        state: "Delhi"
+    }
+}
+Now - How do we search for those students whose city is in Delhi?
+We use dot notation:
+    db.students.find({
+        "address.city" : "Delhi"
+    })
+Read:
+    address.city
+        ↓
+    address → city
+
+# Arrays - Basic query
+Suppose:
+    {
+        name: "Laptop",
+        tags: ["computer", "electronics", "laptop"]
+    }
+You can search:
+    db.products.find({
+        tags: "laptop"
+    })
+
+# Arrays of embedded documents
+Suppose an order is:
+    {
+        order_id: 1001,
+
+        items: [
+            {
+                product_id: 501,
+                product_name: "Dell Laptop",
+                quantity: 1
+            },
+            {
+                product_id: 502,
+                product_name: "Samsung Smartphone",
+                quantity: 2
+            }
+        ]
+    }
+
+Question:
+    Find orders containing a Dell Laptop.
+Use:
+    db.orders.find({
+        "items.product_name": "Dell Laptop"
+    })
