@@ -596,3 +596,12 @@ The component that runs the database service and handles operations.
 MongoDB Atlas
 
 A cloud service for deploying/managing MongoDB databases.
+
+# Community Edition, Compass & Atlas
+
+	            Community Edition	        Compass	                            Atlas
+What is it?	    MongoDB database software	GUI tool	                        Cloud database service
+Main purpose	Run MongoDB yourself	    Visually interact with MongoDB	    Host/manage MongoDB in cloud
+Runs where?	    Your machine/server	        Your computer                       Cloud
+Interface	    Database server	            Graphical	                        Cloud platform
+Example use	    Local development	        Browse/manage data visually	        Cloud deployment
