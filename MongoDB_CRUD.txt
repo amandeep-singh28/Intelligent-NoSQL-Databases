@@ -428,3 +428,51 @@ We can't just write like this:
         }
     )
 Because MongoDB will interpret that object as the filter, not the projection.
+
+- Note
+You generally cannot mix inclusion and exclusion in the same projection.
+For example:
+    {
+        name: 1,
+        phone: 0
+    }
+This is generally invalid.
+
+Exception:
+_id can be excluded while including other fields:
+    {
+        name: 1,
+        marks: 1,
+        _id: 0
+    }
+
+Valid
+So remember:
+Include fields OR exclude fields — don't mix the two, except _id.
+
+- Projection with Nested fields
+Suppose:
+    {
+        name: "Aman",
+        address: {
+            city: "Delhi",
+            state: "Delhi",
+            pincode: 110001
+        }
+    }
+Query:
+    db.students.find(
+        {},
+        {
+            name: 1,
+            "address.city": 1,
+            _id: 0
+        }
+    )
+Result:
+    {
+        name: "Aman",
+        address: {
+            city: "Delhi"
+        }
+    }
