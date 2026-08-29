@@ -75,3 +75,38 @@ For example: Student and their courses
         }
     ]
 }
+
+# Reading Operations
+- Read everything
+db.students.find()
+- If the output is difficult to read
+db.students.find().pretty() // Used for better formatting
+- Important:
+find()
+means:
+    Find all documents
+while:
+    find({condition})
+means:
+    Find documents satisfying this condition
+
+- Finding a specific value
+db.students.find({
+    branch: "CSE"
+})
+* Note *
+The {} contains the query/filter condition.
+You can think:
+    find(
+        {
+            WHAT YOU WANT
+        }
+    )
+So:
+    { branch: "CSE" }
+
+- Finding by Number
+Find Students whose age is exactly 24.
+db.students.find({
+    age: 24
+})
