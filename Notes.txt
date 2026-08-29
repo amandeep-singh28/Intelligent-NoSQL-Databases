@@ -276,3 +276,94 @@ So this means that Consistency is not playing much role, but the Availability is
 
 Note:-
 Only CP, AP would exist. CA will not exist because it means that Partition Tolerance is zero - Servers are not talking to each other(Than how can you get the Consistency and Availability together - This is not possible).
+
+
+# NoSQL Data Models
+There are four major NoSQL data models:
+    (i) Key-Value
+    (ii) Document
+    (iii) Column-Oriented
+    (iv) Graph
+
+MongoDB uses the Document model.
+
+(i) Key-Value Model
+Data is stored as KEY -> VALUE
+For example:-
+    {
+        "101" : "Amandeep",
+        "102" : "Raj",
+        "103" : "Simran"
+    }
+- When to use?
+When you primarily need to retrieve a value using a unique key.
+- Give me this key -> I'll give you its value
+
+(ii) Document Model
+Data is stored as documents
+For example:
+    {
+        customer_id : 101,
+        name : "Amandeep",
+        age : 22,
+        address : {
+            city : "Haridwar",
+            state : Uttarakhand"
+        },
+        skills : [
+            "Python",
+            "MongoDB"
+        ]
+    }
+A document can contain:
+    Fields
+       +
+ Nested documents
+       +
+    Arrays
+
+- MongoDB is a document oriented NoSQL Database.
+
+(iii) Column-Oriented Model
+Here data is organized around the columns rather than the traditional row-oriented relational representation
+
+(iv) Graph Model
+This model focuses on:
+    Entities + relationships between entities
+
+Example:
+Amandeep ──FRIENDS──> Raj
+   │
+   │ WORKS_AT
+   ↓
+  TCS
+
+Here:
+    Nodes -> Amandeep, Raj, TCS
+    Edges -> FRIENDS, WORKS_AT
+
+They are useful when relationship themselves are central to the application
+For examples:
+    Social networks
+    Recommendation systems
+    Network analysis
+
+- Compare all four
+Model	        Basic Structure	    Think Of
+Key-Value	    Key → Value	        Dictionary
+Document	    Document	        JSON-like object
+Column-oriented	Columns	            Large-scale analytical data
+Graph	        Nodes + Edges	    Relationships
+
+
+NoSQL
+   ↓
+Different data models
+   ↓
+┌──────────┬──────────┬───────────┬───────┐
+│ Key-Value│ Document │  Column   │ Graph │
+└──────────┴──────────┴───────────┴───────┘
+                 ↓
+              MongoDB
+                 ↓
+        Document-oriented DB
