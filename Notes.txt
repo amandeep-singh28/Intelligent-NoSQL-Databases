@@ -466,3 +466,58 @@ So:
     Document
        ↓
     Field
+
+- MongoDB vs SQL Mapping
+Relational	    MongoDB
+Database	    Database
+Table	        Collection
+Row	            Document
+Column	        Field
+
+For example:-
+SQL
+students table
+ID | Name | Age
+1  | Aman | 22
+2  | Raj  | 24
+
+MongoDB
+{
+    _id: 1,
+    name: "Aman",
+    age: 22
+}
+
+{
+    _id: 2,
+    name: "Raj",
+    age: 24
+}
+
+- One more important concept — _id
+MongoDB documents normally have an _id field that uniquely identifies the document.
+
+Example:
+
+{
+    _id: ObjectId("..."),
+    name: "Amandeep",
+    age: 22
+}
+
+If you don't explicitly provide _id, MongoDB normally generates one.
+
+- Mental Model
+        MongoDB
+            │
+        Database
+            │
+        Collection
+            │
+        Documents
+            │
+        Fields
+            │
+ ┌──────────┴──────────┐
+ ↓                     ↓
+Nested Objects       Arrays    
