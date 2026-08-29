@@ -178,6 +178,23 @@ db.students.find({
     }
 })
 
+- $in
+Find students whose branch is either CSE or ECE
+db.students.find({
+    "branch" : {
+        $in : ["CSE", "ECE"]
+    }
+})
+
+- $nin
+Opposite of $in
+Find students whose branch is neither CSE nor ECE
+db.students.find({
+    "branch" : {
+        $nin : ["CSE", "ECE"]
+    }
+}
+
 # Multiple Conditions
 - Find students who are CSE and have marks greater than 80
 db.students.find({
@@ -248,3 +265,63 @@ Use:
     db.orders.find({
         "items.product_name": "Dell Laptop"
     })
+
+
+# Logical Operators
+- $and
+Find students who are CSE and have marks greater than 80
+db.students.find({
+    $and : [
+        {"branch" : "CSE"},
+        {"marks" : {
+            $gt : 80
+        }}
+    ]
+})
+But this query is much more cleaner if we use in this way:-
+db.students.find({
+    "branch" : "CSE",
+    "marks" : {
+        $gt : 80
+    }
+})
+
+- $or
+Find Students who are either CSE or Mechanical
+db.students.find({
+    $or : [
+        {"branch" : "CSE},
+        {"branch" : "Mechanical"}
+    ]
+})
+
+- $not
+Find students whose marks are not greater than 80
+db.students.find({
+    "marks" : {
+        $not : {
+            $gt : 80
+        }
+    }
+})
+
+- $nor
+None of the specified conditions are true
+Find students who are neither CSE nor ECE
+db.students.find({
+    $nor : [
+        {"branch" : "CSE"},
+        {"branch" : "ECE"}
+    ]
+})
+
+- Difference between $or vs $nor
+$or
+At least ONE condition is true
+$nor
+NONE of the conditions are true
+
+Example:
+CSE OR ECE
+vs
+NOT CSE AND NOT ECE
