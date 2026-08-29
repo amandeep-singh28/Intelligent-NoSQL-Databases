@@ -476,3 +476,78 @@ Result:
             city: "Delhi"
         }
     }
+
+- Find students whose marks are greater than 80 and display "name" and "marks" only
+db.students.find(
+    {
+        "marks" : {
+            $gt : 80
+        }
+    },
+    {
+        "name" : 1,
+        "marks" : 1
+    }
+)
+
+- Find CSE students and display "name" and "age" only
+db.students.find(
+    {
+        "branch" : "CSE"
+    },
+    {
+        "name" : 1,
+        "age" : 1
+    }
+)
+
+# sort()
+- Syntax
+db.collection.find().sort({
+    field: 1
+})
+or
+db.collection.find().sort({
+    field: -1
+})
+
+1 -> Ascending
+-1 -> Descending
+
+- Example
+db.students.find().sort({
+    "marks" : -1 // Descending order
+})
+
+# limit() - Give me the atmost 'n' results
+Now suppose there are 100 students.
+You don't want all 100.
+You want only the top 3.
+That's where:
+    limit()
+comes in.
+
+Syntax:
+    db.students.find().limit(3)
+
+# sort() + limit()
+- Find the top 3 students according to marks
+db.students.find().sort({
+    "marks" : -1
+}).limit(3)
+
+- Find CSE students and display them from highest marks to lowest
+db.students.find({
+    "branch" : "CSE"
+}).sort({
+    "marks" : -1
+})
+
+- Sorting by multiple fields
+For example:
+db.students.find().sort({
+    "branch" : 1,
+    "marks" : -1
+})
+
+First it will sort "branch" in Ascending Order and Then "marks" in Descending Order
