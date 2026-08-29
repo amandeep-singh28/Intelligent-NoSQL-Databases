@@ -551,3 +551,53 @@ db.students.find().sort({
 })
 
 First it will sort "branch" in Ascending Order and Then "marks" in Descending Order
+
+
+# MongoDB Update Operations (Can add new fields also)
+- UpdateOne()
+It updates only one document
+Syntax:
+    db.collection.updateOne(
+        filter,
+        update
+    )
+
+There are two important parts:
+updateOne()
+    │
+    ├── 1. Which document?
+    │
+    └── 2. What should change?
+    
+For example:
+Change Aman's marks to 90
+db.students.updateOne(
+    {"name" : "Aman"},
+    {$set : {"marks" : 90}}
+)
+
+$set -> Set a field to a particular value.
+
+- Update Multiple fields
+db.students.updateOne(
+    { name: "Raj" },
+    {
+        $set: {
+            branch: "CSE",
+            marks: 82
+        }
+    }
+)
+
+- UpdateMany()
+It updates every document based on the condition
+For example:-
+Give every CSE student an extra field called "Department"
+db.students.UpdateMany(
+    {"branch" : "CSE"},
+    {
+        $set : {
+            "department" : "Computer Science"
+        }
+    }
+)
