@@ -325,3 +325,106 @@ Example:
 CSE OR ECE
 vs
 NOT CSE AND NOT ECE
+
+- Find students whose branch is not CSE.
+db.students.find({
+    "branch" : {
+        $ne : "CSE"
+    }
+})
+
+- Find students whose branch is either CSE or ECE.
+db.students.find({
+    $or : [
+        {"branch" : "CSE"},
+        {"branch" : "ECE"}
+    ]
+})
+
+- Find students whose age is between 22 and 24 inclusive.
+db.students.find({
+    "age" : {
+        $gte : 22,
+        $lte : 24
+    }
+})
+
+- Find students who are CSE AND have marks greater than 80.
+db.students.find({
+    "branch" : "CSE",
+    "marks" : {
+        $gt : 80
+    }
+})
+
+- Find students who are either Mechanical OR have marks below 80.
+db.students.find({
+    $or : [
+        {"branch" : "Mechanical"},
+        {"marks" : {
+            $lt : 80
+        }} 
+    ]
+})
+
+# Projection in MongoDB
+Now we've learned how to find documents.
+But imagine your collection has 20 fields:
+    {
+        name: "Aman",
+        age: 22,
+        branch: "CSE",
+        marks: 85,
+        email: "aman@gmail.com",
+        phone: "9876543210",
+        city: "Delhi",
+        ...
+    }
+And you only want:
+    name
+    marks
+
+You don't want MongoDB to return everything.
+That's where projection comes in.
+
+- What is Projection?
+Projection means controlling which fields are returned in the query result.
+Think of it as:
+    FILTER       → Which documents do I want?
+    PROJECTION   → Which fields do I want to see?
+
+- Syntax
+db.students.find(
+    { filter }, // If you don't want to apply filter condition, you can leave it empty
+    { projection }
+)
+
+- Show only names
+db.students.find(
+    {},
+    {
+        "name" : 1 // _id will still appear, if you want to exlude write "_id" : 0
+    }
+)
+
+- Show name, age and marks
+db.students.finnd(
+    {},
+    {
+        "name" : 1,
+        "age" : 1,
+        "marks" : 1,
+        "_id" : 0
+    }
+)
+
+- Note
+We can't just write like this:
+    db.students.find(
+        {
+            name: 1,
+            age: 1,
+            marks: 1
+        }
+    )
+Because MongoDB will interpret that object as the filter, not the projection.
