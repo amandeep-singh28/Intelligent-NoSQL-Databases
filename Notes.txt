@@ -521,3 +521,78 @@ If you don't explicitly provide _id, MongoDB normally generates one.
  ┌──────────┴──────────┐
  ↓                     ↓
 Nested Objects       Arrays    
+
+
+# MongoDB architecture
+When you write:
+    use e_commerce
+or:
+    db.customers.find()
+
+you ar enot directly "talking to a collection"
+There is a whole architecture behind it:
+           YOU
+            ↓
+    ┌──────────────────┐
+    │  Client / Tools  │
+    │                  │
+    │  mongosh         │
+    │  Compass         │
+    │  Application     │
+    └───────┬──────────┘
+            ↓
+     MongoDB Server
+            ↓
+        Database
+            ↓
+        Collections
+            ↓
+        Documents
+
+- Client
+A client is the thing through which you interact with MongoDB
+(i) mongosh
+The MongoDB shell.
+You type commands such as:
+    show collections
+    db.customers.find()
+    db.orders.insertOne({...})
+
+(ii)MongoDB Compass
+It is a GUI (Graphical User Interface) for MongoDB
+
+(iii)MongoDB Server
+This is the actual database server that processes your requests.
+For example, you execute:
+    db.customers.find({
+        age: {$gt: 30}
+    })
+
+The request goes through the client to the MongoDB server.
+Conceptually:
+            You
+             ↓
+            mongosh
+             ↓
+            MongoDB Server
+             ↓
+            customers collection
+             ↓
+            matching documents
+             ↓
+            Result
+        
+- Atlas
+Atlas is MongoDB's cloud database service
+
+MongoDB
+
+The database system/platform.
+
+MongoDB Server
+
+The component that runs the database service and handles operations.
+
+MongoDB Atlas
+
+A cloud service for deploying/managing MongoDB databases.
