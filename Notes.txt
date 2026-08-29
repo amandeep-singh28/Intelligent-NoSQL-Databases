@@ -605,3 +605,76 @@ Main purpose	Run MongoDB yourself	    Visually interact with MongoDB	    Host/ma
 Runs where?	    Your machine/server	        Your computer                       Cloud
 Interface	    Database server	            Graphical	                        Cloud platform
 Example use	    Local development	        Browse/manage data visually	        Cloud deployment
+
+
+# MongoDB Data Types & BSON
+BSON = Binary JSON (Binary Java Script Object Notation)
+It is a binary-encoded format used by MongoDB to store documents
+For example:-
+{
+  "name": "Aman",
+  "age": 21,
+  "skills": ["Python", "SQL"]
+}
+MongoDB stores documents internally using BSON
+
+- Why not just JSON?
+Because BSON procide some things that JSON doesn't provide
+(i) More Data Types
+Like ObjectID, TimeStamp, etc.
+
+(ii) Efficient Processing
+
+# JSON vs BSON
+JSON	                        BSON
+Text-based	                    Binary-encoded
+Human-readable	                Not directly human-readable
+Fewer data types	            More data types
+General data interchange format	Used internally by MongoDB
+Lightweight text representation	Designed for efficient storage/processing
+
+- Data types
+(i) String - Stores Textual Data
+(ii) Number - Stores Numeric Value
+(iii) Boolean - true / false
+(iv)  Array - Collection of multiple values
+(v) Embedded Document - Document containig another document inside it
+(vi) Date - MongoDB supports date values
+    new Date() means:
+        Give me the current date and time.
+    new Date("2026-08-01")
+
+(vii) ObjectID - MongoDB commonly uses an _id field to uniquely identify documents.
+If you don't provide _id yourself when inserting a document, MongoDB normally generates an ObjectId.
+
+(viii)Null - null represents the absence of a value.
+Example:
+{
+    middle_name: null
+}
+
+- All togerther BSON Data types example
+{
+    product_id: 501,                    // Number
+
+    name: "Dell Laptop",               // String
+
+    price: 65000.50,                   // Number
+
+    available: true,                   // Boolean
+
+    tags: [                             // Array
+        "laptop",
+        "computer",
+        "electronics"
+    ],
+
+    specifications: {                  // Embedded Document
+        brand: "Dell",
+        ram: "16GB",
+        storage: "512GB SSD"
+    },
+
+    added_on: new Date()                // Date
+}
+
