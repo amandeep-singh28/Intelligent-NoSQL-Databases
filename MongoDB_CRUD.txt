@@ -110,3 +110,70 @@ Find Students whose age is exactly 24.
 db.students.find({
     age: 24
 })
+
+# Comparison Operators
+Suppose the question says:
+    Find students whose age is greater than 22.
+We can't write:
+    db.students.find({
+        age: >22
+    })
+❌ That's not MongoDB syntax.
+
+Instead, MongoDB provides query operators.
+Operator	Meaning
+$gt	        Greater than
+$gte	    Greater than or equal to
+$lt	        Less than
+$lte	    Less than or equal to
+$eq	        Equal to
+$ne	        Not equal to
+$in	        Matches any value in an array
+$nin	    Doesn't match values in an array
+
+- Syntax:
+{
+    field: {
+        operator: value
+    }
+}
+
+- $gt 
+Age greater than 22
+db.students.find({
+    "age" : {
+        $gt : 22
+    }
+})
+
+- $gte
+Age greater than or equal to 23
+db.students.find({
+    "age" : {
+        $gte : 23
+    }
+})
+
+- $lt
+Age less than 23
+db.students.find({
+    "age" : {
+        $lt : 23
+    }
+})
+
+- $lte
+Age less than or equal to 23
+db.students.find({
+    "age" : {
+        $lte : 23
+    }
+})
+
+- $ne
+Age not equal to 22
+db.students.find({
+    "age" : {
+        $ne : 22
+    }
+})
