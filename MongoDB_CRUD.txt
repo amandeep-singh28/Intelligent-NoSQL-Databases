@@ -1,0 +1,77 @@
+# MongoDB CRUD: INSERT Operations
+CRUD means:
+C → Create
+R → Read
+U → Update
+D → Delete
+
+(i) insertOne()
+Used to insert one document into a collection
+Syntax:
+db.collection_name.insertOne({
+    field1: value1,
+    field2: value2
+})
+
+Example:
+db.customers.insertOne({
+    customer_id: 101,
+    name: "Amandeep",
+    age: 22,
+    active: true
+})
+This inserts one document into customers
+
+(ii) insertMany()
+Used when you want to insert multiple documents at once.
+Syntax:
+db.collection_name.insertMany([
+    {
+        field1: value1 // First Document
+    },
+    {
+        field1: value2 // Second Document
+    }
+])
+
+(iii) Nested Documents while inserting
+MongoDB allows an object/document inside another document.
+For example:- Address can have multiple fields like "city", "state", "pincode"
+address: {
+    city: "Delhi",
+    state: "Delhi",
+    pincode: 110001
+}
+
+(iv) Arrays while inserting
+You can also store Arrays
+For example:
+tags: [
+    "laptop",
+    "computer",
+    "electronics"
+]
+value : [
+    21, "Python", true, 85.5 // can be of mixed data type also
+]
+
+(v) Array of embedded Documents
+An array contains multiple documents/objects inside it.
+For example: Student and their courses
+{
+    name: "Aman",
+    courses: [
+        {
+            name: "Data Science",
+            marks: 85
+        },
+        {
+            name: "MongoDB",
+            marks: 90
+        },
+        {
+            name: "Machine Learning",
+            marks: 88
+        }
+    ]
+}
