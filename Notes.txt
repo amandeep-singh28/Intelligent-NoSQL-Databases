@@ -367,3 +367,51 @@ Different data models
               MongoDB
                  ↓
         Document-oriented DB
+
+# MongoDB Overview
+MongoDB is a document-oriented NoSQL database.
+    Document Oriented + NoSQL
+Instead of storing data primarily in rows and columns like a relational database, MongoDB stores data as documents.
+For example:-
+{
+    name: "Amandeep",
+    age: 22,
+    city: "Haridwar"
+}
+Multiple documents are store inside a collection
+
+
+- MongoDB's Data Hierarchy
+MongoDB
+   ↓
+Database
+   ↓
+Collection
+   ↓
+Document
+   ↓
+Field
+
+For example:
+    e_commerce
+    │
+    ├── customers
+    │      ├── Document 1
+    │      ├── Document 2
+    │      └── Document 3
+    │
+    ├── products
+    │      ├── Document 1
+    │      └── Document 2
+    │
+    ├── orders
+    │      ├── Document 1
+    │      └── Document 2
+    │
+    └── payments
+Here:
+    e_commerce -> Database
+    customers, products, orders, payments -> Collections
+    Inside collections there are -> Documents
+    And inside Documents there are -> Fields
+
