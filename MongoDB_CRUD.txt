@@ -1069,3 +1069,294 @@ db.orders.updateOne(
         }
     }
 )
+
+
+# MongoDB Array Update Operators
+We've learned how to find elements inside arrays and how to update a specific embedded element using $.
+Now we're going to learn how to modify the array itself.
+The operators we'll cover are:
+    $push
+    $addToSet
+    $pop
+    $pull
+    $pullAll
+
+(i) $push - Add an element to an array (Duplicate allowed)
+Imagine:
+    {
+        name: "Aman",
+        skills: ["Python", "SQL"]
+    }
+We want to add:
+    MongoDB
+
+Use $push:
+    db.array_practice.updateOne(
+        { name: "Aman" },
+        {
+            $push: {
+                skills: "MongoDB"
+            }
+        }
+    )
+
+- We can add documents too
+{
+    order_id: 1001,
+    items: [
+        {
+            product_id: 501,
+            quantity: 1
+        }
+    ]
+}
+
+We can add another item:
+    db.orders.updateOne(
+        { order_id: 1001 },
+        {
+            $push: {
+                items: {
+                    product_id: 504,
+                    name: "Headphones",
+                    quantity: 1,
+                    price: 3000
+                }
+            }
+        }
+    )
+
+(ii) $addToSet - Add only if it doesn't already exist (Duplicate not allowed)
+Suppose:
+    {
+        name: "Aman",
+        skills: ["Python", "SQL"]
+    }
+
+We run:
+    db.array_practice.updateOne(
+        { name: "Aman" },
+        {
+            $addToSet: {
+                skills: "MongoDB"
+            }
+        }
+    )
+
+Result:
+    ["Python", "SQL", "MongoDB"]
+
+Now run the exact same command again.
+The array stays:
+    ["Python", "SQL", "MongoDB"]
+No duplicate!
+
+(iii) $pop - Remove from an array
+It has two values:
+    1 - Remove the last element
+    -1 - Remove the First element
+
+db.array_practice.updateOne(
+    { name: "Aman" },
+    {
+        $pop: {
+            skills: 1
+        }
+    }
+)
+
+(iv) $pull - Remove based on a condition
+Suppose:
+    {
+        name: "Aman",
+        scores: [45, 67, 32, 89, 40]
+    }
+
+We want:
+    Remove all scores below 50.
+
+Use:
+    db.students.updateOne(
+        { name: "Aman" },
+        {
+            $pull: {
+                scores: { $lt: 50 }
+            }
+        }
+    )
+
+- $pull with strings
+
+Suppose:
+    skills: [
+        "Python",
+        "Java",
+        "MongoDB",
+        "JavaScript"
+    ]
+
+Remove "Java":
+    db.array_practice.updateOne(
+        { name: "Aman" },
+        {
+            $pull: {
+                skills: "Java"
+            }
+        }
+    )
+
+- $pull with embedded documents
+This is especially useful for your practical.
+
+Suppose:
+    {
+        order_id: 1001,
+
+        items: [
+            {
+                product_id: 501,
+                name: "Laptop",
+                price: 70000
+            },
+            {
+                product_id: 502,
+                name: "Mouse",
+                price: 1200
+            },
+            {
+                product_id: 503,
+                name: "Keyboard",
+                price: 2500
+            }
+        ]
+    }
+
+Question:
+    Remove the product whose product_id is 502.
+
+We can use:
+    db.orders.updateOne(
+        { order_id: 1001 },
+        {
+            $pull: {
+                items: {
+                    product_id: 502
+                }
+            }
+        }
+    )
+
+# $pullAll — Remove specified values
+Suppose:
+    skills: [
+        "Python",
+        "Java",
+        "SQL",
+        "MongoDB",
+        "C++"
+    ]
+
+We want to remove:
+    Java
+    C++
+
+Use:
+    db.array_practice.updateOne(
+        { name: "Aman" },
+        {
+            $pullAll: {
+                skills: ["Java", "C++"]
+            }
+        }
+    )
+
+- For Aman, add: Power BI to his skills
+db.array_practice.updateOne(
+    {"name" : "Aman"},
+    {
+        $push : {
+            "skills" : "Power BI"
+        }
+    }
+)
+
+db.array_practice.updateOne(
+    {"name" : "Aman"},
+    {
+        $addToSet : {
+            "skills" : "Python"
+        }
+    }
+)
+- Create: Then remove the last subject
+db.array_practice.insertOne({
+   "name" : "Test",
+    "subjects" : [
+        "Math",
+        "Physics",
+        "Chemistry"
+    ]
+})
+
+db.array_practice.updateOne(
+    {"name" : "Test"},
+    {
+        $pop : {
+            "subjects" : 1
+        }
+    }
+)
+
+- Create: Remove all marks below 65
+db.array_practice.insertOne({
+    "name" : "Test2",
+    "marks" : [
+        35, 67, 42, 89, 31
+    ]
+})
+
+db.array_practice.updateOne(
+    {"name" : "Test2"},
+    {
+        $pull : {
+            "marks" : {$lt : 50}
+        }
+    }
+)
+
+- Create: Remove Java & C++
+db.array_practice.insertOne({
+    "name" : "Test3",
+    "skills" : [
+        "Python", 
+        "Java",
+        "C++",
+        "SQL",
+        "MongoDB"
+    ]
+})
+
+db.array_practice.updateOne(
+    {"name" : "Test3"},
+    {
+        $pullAll : {
+            "skills" : [
+                "Java",
+                "C++"
+            ]
+        }
+    }
+)
+
+db.orders.updateOne(
+    {
+        order_id: 5001
+    },
+    {
+        $pull: {
+            items: {
+                price: { $lt: 2000 }
+            }
+        }
+    }
+)
