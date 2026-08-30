@@ -1360,3 +1360,28 @@ db.orders.updateOne(
         }
     }
 )
+
+
+# Create a document for a mobile phone containing at least these BSON types:
+
+db.document.insertMany([
+    {
+        "brand" : "Samsung",
+        "model" : "Galaxy S24",
+        "ram" : 8,
+        "price" : 70000.00,
+        "in_stock" : true,
+        "features" : [
+            "5G",
+            "Amoled",
+            "NFC"
+        ],
+        "specifications" : {
+            "storage" : 256,
+            "battery" : 4000
+        },
+        "launch_date" : new date("2024-01-17"),
+        "product_id" : ObjectId(),
+        "discount" : null
+    }
+])
