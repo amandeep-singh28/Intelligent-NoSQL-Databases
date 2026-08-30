@@ -760,3 +760,90 @@ db.students.updateOne(
         }
     }
 )
+
+# MongoDB Arrays
+An array is simply a collection of multiple values stored together under one field.
+
+For example, a student may have multiple skills:
+    {
+        name: "Aman",
+        age: 22,
+        skills: ["Python", "MongoDB", "SQL"]
+    }
+
+Here:
+    name   → one value
+    age    → one value
+    skills → multiple values
+So skills is an array.
+
+- Why are Arrays useful in MongoDB?
+
+MongoDB is document-oriented.
+Sometimes one piece of information naturally contains multiple related values.
+For example, a customer can have:
+    multiple phone numbers
+    multiple addresses
+    multiple orders
+    multiple interests
+
+- Arrays can contains different BSON types
+{
+    data: [
+        "MongoDB",
+        100,
+        true
+    ]
+}
+
+- Array of Documents
+Arrays can contains documents also
+{
+    name: "Aman",
+
+    courses: [
+        {
+            name: "MongoDB",
+            score: 90
+        },
+        {
+            name: "Python",
+            score: 85
+        }
+    ]
+}
+
+
+- Find students who have MongoDB as a skill
+db.array_practice.find({
+    "skills" : "MongoDB"
+})
+
+- $in with Arrays (Has atleast one of these)
+Find students who have either Python OR Java as a skill
+db.array_practice.find({
+    "skills" : {
+        $in : [
+            "Python", "Java"
+        ]
+    }
+})
+
+- $all with Arrays (Has all of these)
+Suppose we ask:
+    Find students who have BOTH Python AND MongoDB
+db.array_practice.find({
+    "skills" : {
+        $all : [
+            "Python", "Java"
+        ]
+    }
+})
+
+- $size with Arrays
+Find students who have exactly 2 skills
+db.array_practice.find({
+    "skills" : {
+        $size : 2
+    }
+})
