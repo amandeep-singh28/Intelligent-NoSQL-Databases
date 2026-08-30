@@ -695,3 +695,68 @@ db.students.updateOne(
         }
     }
 )
+
+- Change Amandeep's marks to 95
+db.students.updateOne(
+    {"name" : "Amandeep"},
+    {
+        $set : {
+            "marks" : 95
+        }
+    }
+)
+
+- Increase Priya's marks by 3
+db.students.updateOne(
+    {"name" : "Priya"},
+    {
+        $inc : {
+            "marks" : 3 
+        }
+    }
+)
+
+- Change Raj's branch to "CSE"
+db.students.updateOne(
+    {"name" : "Raj"},
+    {
+        $set : {
+            "branch" : "CSE"
+        }
+    }
+)
+
+- Add this field to every CSE student "status" : "Active"
+db.students.updateMany(
+    {"branch" : "CSE"},
+    {
+        $set : {
+            "status" : "Active"
+        }
+    }
+)
+
+- Remove the status field from Amandeep
+db.students.updateOne(
+    {"name" : "Amandeep"},
+    {
+        $unset : {
+            "status" : ""
+        }
+    }
+)
+
+- For Simran:
+    increase marks by 5
+    add status: "Updated"
+db.students.updateOne(
+    {"name" : "Simran"},
+    {
+        $inc : {
+            "marks" : 5
+        },
+        $set : {
+            "status" : "Updated"
+        }
+    }
+)
