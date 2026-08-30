@@ -885,3 +885,90 @@ db.orders.find({
 db.orders.find({
     "items.name" : "Keyboard"
 })
+
+
+# $elemMatch - For Array of embedded documents
+It allows you to specify multiple conditions that must be satisfied by the same element of an array.
+
+- Syntax
+{
+    items: {
+        $elemMatch: {
+            condition1,
+            condition2
+        }
+    }
+}
+
+For example:
+db.orders.find({
+    items: {
+        $elemMatch: {
+            product_id: 501,
+            quantity: { $gt: 1 }
+        }
+    }
+})
+MongoDB now asks:
+    Is there one item where product_id is 501 and quantity is greater than 1?
+
+- Find orders where product 501 has quantity greater than 2?
+db.orders.find({
+    "items" : {
+        $elemMatch : {
+            "product_id" : 501,
+            "quantity" : {
+                $gt : 2
+            }
+        }
+    }
+})
+
+- Find an item where product ID is 501, quantity is greater than 1, and price is greater than 50,000.
+
+db.orders.find({
+    "items" : {
+        $elemMatch : {
+            "product_id" : 501,
+            "quantity" : {
+                $gt : 1
+            },
+            "price" : {
+                $gt : 50000
+            }
+        }
+    }
+})
+
+- Find orders where an item has:
+product_id = 501
+AND
+quantity > 1
+
+db.orders.find({
+    "items" : {
+        $elemMatch : {
+            "product_id" : 501,
+            "quantity" : {
+                $gt : 1
+            }
+        }
+    }
+})
+
+- Find orders where an item has:
+name = "Laptop"
+AND
+price > 50000
+
+db.orders.find({
+    "items" : {
+        $elemMatch : {
+            "name" : "Laptop",
+            "price" : {
+                $gt : 50000
+            }
+        }
+    }
+})
+
