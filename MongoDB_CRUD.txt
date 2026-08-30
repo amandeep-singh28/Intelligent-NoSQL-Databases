@@ -601,3 +601,97 @@ db.students.UpdateMany(
         }
     }
 )
+
+- $inc - Increment a number
+Increase/decrease a numeric field by a specified amount.
+For example:-
+db.students.updateOne(
+    {"name" : "Aman"},
+    {
+        $inc : {
+            "marks" : 5
+        }
+    }
+)
+
+$inc can also decrease
+db.students.updateOne(
+    {"name" : "Aman"},
+    {
+        $inc : {
+            "marks" : -5
+        }
+    }
+)
+
+- $inc Vs $set
+$set
+{ $set: { marks: 90 } }
+means:
+    Make marks 90.
+
+$inc
+{ $inc: { marks: 5 } }
+means:
+    Add 5 to the existing marks.
+
+- $unset
+Sometimes we want to remove a field
+Suppose:
+    {
+        name: "Aman",
+        age: 22,
+        branch: "CSE",
+        temporary: true
+    }
+We want to remove temporary.
+
+Use:
+    db.students.updateOne(
+        { name: "Aman" },
+        {
+            $unset: {
+                temporary: ""
+            }
+        }
+    )
+
+Afterwards:
+    {
+        name: "Aman",
+        age: 22,
+        branch: "CSE"
+    }
+The field is gone.
+
+- Note:
+    $set
+    ↓
+    Create/change field
+
+    $unset
+    ↓
+    Remove field
+
+- $rename
+db.students.updateOne(
+    { name: "Aman" },
+    {
+        $rename: {
+            "marks": "score"
+        }
+    }
+)
+
+- You can use multiple update operators together also
+db.students.updateOne(
+    { name: "Aman" },
+    {
+        $inc: {
+            marks: 5
+        },
+        $set: {
+            status: "Passed"
+        }
+    }
+)
