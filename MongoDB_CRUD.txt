@@ -847,3 +847,41 @@ db.array_practice.find({
         $size : 2
     }
 })
+
+- Array of Embedded Documents (We use dot notation)
+Find orders containing product 501.
+db.orders.find({
+    "items.product_id" : 501
+})
+
+- Find students who have "Java" as a skill
+db.array_practice.find({
+    "skills" : "Java"
+})
+
+- Find students who have both Python and MongoDB
+db.array_practice.find({
+    "skills" : {
+        $all : [
+            "Python",
+            "MongoDB"
+        ]
+    }
+})
+
+- Find students who have exactly 3 skills
+db.array_practice.find({
+    "skills" : {
+        $size : 3
+    }
+})
+
+- From orders, find orders containing product 502
+db.orders.find({
+    "items.product_id" : 502
+})
+
+- From orders, find orders containing a "Keyboard".
+db.orders.find({
+    "items.name" : "Keyboard"
+})
