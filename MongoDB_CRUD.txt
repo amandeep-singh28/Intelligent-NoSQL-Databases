@@ -972,3 +972,100 @@ db.orders.find({
     }
 })
 
+# Positional $ Operator (Use when you want to update an item in an array of embedded documents)
+- Problem
+Suppose an order looks like this:
+    {
+        order_id: 1001,
+        items: [
+            {
+                product_id: 501,
+                name: "Laptop",
+                quantity: 1
+            },
+            {
+                product_id: 502,
+                name: "Mouse",
+                quantity: 2
+            },
+            {
+                product_id: 503,
+                name: "Keyboard",
+                quantity: 1
+            }
+        ]
+    }
+We want to change the quantity of product 502 to 5:
+    Laptop     → 1
+    Mouse      → 5  ← only this
+    Keyboard   → 1
+That's where Positional operator does.
+
+items.$
+      ↑
+      "the matching item"
+So:
+    "items.$.quantity"  
+means:
+    Go to the matching element inside items, then access its quantity.
+
+- Syntax
+db.collection.updateOne(
+    {
+        "array.field": value // Find the element
+    },
+    {
+        $set: {
+            "array.$.field": newValue // Update the matching element
+        }
+    }
+)
+
+- Answer
+db.orders.updateOne(
+    {
+        "order_id" : 1001,
+        "items.product_id" : 502
+    },
+    {
+        $set : {
+            "items.$.quantity" : 5
+        }
+    }
+)
+
+- Note
+We can use $inc also
+1. Find the parent document
+        ↓
+2. Identify array element
+        ↓
+3. Use $
+        ↓
+4. Apply update operator
+
+- For order 1001, set product 502 quantity to 10?
+db.orders.updateOne(
+    {
+        "order_id" : 1001,
+        "items.product_id" : 502
+    },
+    {
+        $set : {
+            "items.$.quantity" : 10
+        }
+    }
+)
+
+- For order 1002, increase product 501 quantity by 2
+db.orders.updateOne(
+    {
+        "order_id" : 1002,
+        "items.product_id" : 501
+    },
+    {
+        $inc : {
+            "items.$.quantity" : 2
+        }
+    }
+)
