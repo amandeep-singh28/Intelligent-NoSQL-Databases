@@ -1385,3 +1385,52 @@ db.document.insertMany([
         "discount" : null
     }
 ])
+
+# Embedded vs Referenced Document
+The basic question is:
+When should we keep related data inside the same document, and when should we store it in a separate collection?
+
+MongoDB gives us two main approaches:
+    1. Embedding
+    2. Referencing
+
+(i) Embedding
+It means storing related information inside the parent document.
+Example:
+    {
+        customer_id: 101,
+        name: "Aman",
+
+        address: {
+            city: "Haridwar",
+            state: "Uttarakhand"
+        }
+    }
+Here address is stored inside the customer document.
+
+(ii) Referencing
+It means storing related information separately and keep a reference to it.
+For example, instead of:
+    {
+        order_id: 1001,
+
+        customer: {
+            name: "Aman",
+            city: "Haridwar"
+        }
+    }
+we could have:
+
+orders
+    {
+        order_id: 1001,
+        customer_id: 501
+    }
+
+customers
+    {
+        customer_id: 501,
+        name: "Aman",
+        city: "Haridwar"
+    }
+
