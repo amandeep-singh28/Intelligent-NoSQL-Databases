@@ -137,3 +137,54 @@ db.books.insertMany([
         }
     }
 ])
+
+----------
+
+#
+Question 3 — Retrieval + Conditions
+
+Stay in the same:
+
+bookStoreDB
+    ↓
+books
+
+Using the 5 books you just inserted, write MongoDB queries for the following.
+
+Q1
+
+Display all books.
+db.books.find()
+
+Q2
+
+Display only books whose price is greater than 1500.
+db.books.find({
+    "price" : {
+        $gt : 1500
+    }
+})
+
+Q3
+
+Display books whose stock is greater than 10.
+db.books.find({
+    "stock" : {
+        $gt : 10
+    }
+})
+
+Q4
+
+Display books published in India.
+db.books.find({
+    "publisher.country" : "India"
+})
+
+
+Q5 
+
+Display books that belong to the "Action" genre.
+db.books.find({
+    "genres" : "Action"
+})
