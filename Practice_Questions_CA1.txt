@@ -336,3 +336,119 @@ db.books.find(
         "_id" : 0
     }
 )
+
+# Question 12 — updateOne() + $set
+Update the price of the book whose book_id is 103 to 2999.99 and change its stock to 20.
+db.books.updateOne(
+    {"book_id" : 103},
+    {
+        $set : {
+            "price" : 2899.99,
+            "stock" : 20
+        }
+    }
+)
+
+# Question 13 — $push
+Add "Fantasy" to the genres array of the book whose book_id is 101.
+db.books.updateOne(
+    {"book_id" : 101},
+    {
+        $push : {
+            "genres" : "Fantasy"
+        }
+    }
+)
+
+# Question 14
+Add "Fantasy" to the genres array of the book with book_id: 101, but make sure the genre is added only if it does not already exist in the array.
+db.books.updateOne(
+    {"book_id" : 101},
+    {
+        $addToSet : {
+            "genres" : "Fantasy"
+        }
+    }
+)
+
+# Question 15
+Remove "Action" from the genres array of the book whose book_id is 101.
+db.books.updateOne(
+    {"book_id" : 101},
+    {
+        $pull : {
+            "genres" : "Action"
+        }
+    }
+)
+
+db.books.deleteOne(
+    {"book_id" : 105}
+)
+
+db.books.deleteMany({
+    "price" : {
+        $lt : 1500
+    }
+})
+
+db.books.deleteMany({
+    "stock" : 0,
+    "publisher.country" : USA
+})
+
+# Question 16 
+Delete all books where either the price is greater than 2500 OR the stock is equal to 0.
+db.books.deleteMany({
+    $or : [
+        {"
+            price" : {
+                $gt : 2500
+            }
+        },
+        {"stock" : 0}
+    ]
+})
+
+# Question 17
+Replace the entire book document having book_id: 104 with:
+    book_id → 104
+    title → "Data Science Fundamentals"
+    author → "Aman Sharma"
+    price → 1899.99
+    stock → 25
+    genres → ["Data Science", "Programming"]
+    publisher → {
+        name: "TechBooks",
+        country: "India"
+}
+
+db.books.replaceOne(
+    {"book_id" : 104},
+    {
+        "book_id" : 104,
+        "title" : "Data Science Fundamentals",
+        "author" : "Aman Sharma",
+        "price" : 1899.99,
+        "stock" : 25,
+        "genres" : ["Data Science", "Programming"],
+        "publisher" : {
+            "name" : "TechBooks",
+            "country" : "India"
+        }
+    }
+)
+
+# Question 18
+Update the book having book_id: 106 and set its price to 2499.99. If the book does not exist, insert it automatically.
+db.books.updateOne(
+    {"book_id" : 106},
+    {
+        $set : {
+            "price" : 2499.99
+        }
+    },
+    {
+        "upsert" : true
+    }
+)
