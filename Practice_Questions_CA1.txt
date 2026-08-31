@@ -188,3 +188,151 @@ Display books that belong to the "Action" genre.
 db.books.find({
     "genres" : "Action"
 })
+
+------
+
+# Question 4 - Projection
+Display the title, author, and price of all books, but don't display _id.
+
+db.books.find(
+    {},
+    {
+        "title" : 1,
+        "author" : 1,
+        "price" : 1,
+        "_id" : 0
+    }
+)
+
+# Question 5 — Projection + Filtering
+Display the title, author and price of books whose price is greater than 1500. Do not display _id.
+db.books.find(
+    {"price" : {$gt : 1500}},
+    {
+        "title" : 1,
+        "author" : 1,
+        "price" : 1,
+        "_id" : 0
+    }
+)
+
+# Question 6 - Embedded Document + Projection
+Display the title, author, and publisher's country for books published in India. Do not display _id.
+db.books.find(
+    {"publisher.country" : "India"},
+    {
+        "title" : 1,
+        "author" : 1,
+        "publisher.country" : 1,
+        "_id" : 0
+    }
+)
+
+# Question 7 — Multiple Conditions
+Display the title, price, and stock of books whose price is greater than 1000 AND stock is greater than 10. Hide _id.
+db.books.find(
+    {
+        "price" : {$gt : 1000},
+        "stock" : {$gt : 10},
+    },
+    {
+        "title" : 1,
+        "price" : 1,
+        "stock" : 1,
+        "_id" : 0
+    }
+)
+
+# Question 8 — $in operator
+Display the title, author, and price of books whose publisher.country is either "India" or "USA". Do not display _id.
+db.books.find(
+    {
+        "publisher.country" : {
+            $in : [
+                "India",
+                "USA"
+            ]
+        }
+    },
+    {
+        "title" : 1,
+        "author" : 1,
+        "price" : 1,
+        "_id" : 0
+    }
+)
+
+# Question 9
+Display the title, author, and price of books whose publisher country is NOT "India" or "USA". Do not display _id.
+db.books.find(
+    {
+        "publisher.country" : {
+            $nin : [
+                "India",
+                "USA"
+            ]
+        }
+    },
+    {
+        "title" : 1,
+        "author" : 1,
+        "price" : 1,
+        "_id" : 0
+    }
+)
+
+# Question 10
+Display the title, author, and price of books where either the price is greater than 2000 OR the stock is equal to 0. Do not display _id.
+db.books.find(
+    {
+        $or : [
+            {
+                "price" : {
+                    $gt : 2000
+                }
+            },
+            {
+                "stock" : 0
+            }
+        ]
+    },
+    {
+        "title" : 1,
+        "author" : 1,
+        "price" : 1,
+        "_id" : 0
+    }
+)
+
+# Question 11 — $and + $or
+Display the title, price, and stock of books where the price is greater than 1000 AND either the stock is greater than 10 OR the publisher is from India. Do not display _id
+
+db.books.find(
+    {
+        $and : [
+            {
+                "price" : {
+                    $gt : 1000
+                }
+            },
+            {
+                $or : [
+                    {
+                        "stock" : {
+                            $gt : 10
+                        }
+                    },
+                    {
+                        "publisher.country" : "India"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "title" : 1,
+        "price" : 1,
+        "stock" : 1,
+        "_id" : 0
+    }
+)
