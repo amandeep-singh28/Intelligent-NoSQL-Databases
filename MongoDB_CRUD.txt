@@ -1434,3 +1434,25 @@ customers
         city: "Haridwar"
     }
 
+# MongoDB Delete Operations
+MongoDB mainly gives us:
+    deleteOne()
+    deleteMany()
+The idea is very simple:
+    Find documents using a filter → remove them.
+
+1. deleteOne()
+deleteOne() removes only one document that matches the condition.
+
+2. deleteMany()
+Now suppose you want to remove all documents satisfying a condition.
+
+- Note
+db.books.deleteMany({})
+means:
+    Delete ALL documents from the books collection.
+
+// Delete ALL documents
+db.books.deleteMany({})
+// Delete the collection itself
+db.books.drop()
