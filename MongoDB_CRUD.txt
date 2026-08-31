@@ -1574,3 +1574,112 @@ then it becomes:
         page: "Landing",
         hit
     }
+
+
+# $expr + $size
+$expr works when we want to specify a condition in an array of embedded documents like Find Patients having more than 1 medical history record.
+
+- $expr + $size + $gt
+
+Now look at the exact CA pattern:
+
+db.patients.find({
+    $expr: {
+        $gt: [
+            { $size: "$medical_history" }, // $ medical_history - Means Take the value of medical_history and count its elements
+            1
+        ]
+    }
+})
+
+- General Template
+{
+    $expr: {
+        $gt: [
+            { $size: "$ARRAY_FIELD" },
+            NUMBER
+        ]
+    }
+}
+
+- Count total medical disease of patient_id : 205
+db.patients.find(
+    {"patient_id" : 205},
+    {
+        "total_disease" : {
+            $size : "$medical_history"
+        }
+    } 
+)
+
+- Display patients who have more than 1 medical-history record.
+db.patients.find({
+    $expr : {
+        $gt : [
+            {
+                $size : "$medical_history"
+            },
+            1
+        ]
+    }
+})
+
+- Display patients who have more than 2 medical-history records.
+db.patients.find({
+    $expr : {
+        $gt : [
+            {$size : "$medical_history"},
+            2
+        ]
+    }
+})
+
+- Display patients who have exactly 1 medical-history record
+db.patients.find({
+    $expr : {
+        $eq : [
+            {$size : "$medical_history"},
+            1
+        ]
+    }
+})
+
+db.patients.find({
+    "medical_history" : {
+        $size : 1
+    }
+})
+
+- Display the name and age of patients who have more than 2 medical-history records. Do not display _id.
+db.patients.find(
+    {
+        $expr : {
+            $gt : [
+                {$size : "$medical_history"},
+                2
+            ]
+        }
+    },
+    {
+        "name" : 1,
+        "age" : 1,
+        "_id" : 0
+    }
+)
+
+- Display the patient_id, name, and medical_history of patients who have at least 3 medical-history records.
+db.patients.find(
+    {
+        $expr : {
+            $gte : [
+                {$size : "$medical_history"},
+                3
+            ]
+        }
+    },
+    {
+        "patient_id" : 1,
+        "name" : 1,
+        "medical_history" : 1
+    }
+)
