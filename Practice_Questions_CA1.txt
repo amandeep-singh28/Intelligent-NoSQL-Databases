@@ -1,0 +1,139 @@
+# Question 1 — Online Book Store
+
+You have been asked to create a MongoDB database for an Online Book Store.
+
+a.
+
+Create a database named:
+
+bookStoreDB
+b.
+
+Create the following collections:
+
+customers
+books
+orders
+payments
+c.
+
+Display all collections present in the database.
+
+##
+a. use bookStoreDB
+
+b. 
+db.createCollection("customers")
+db.createCollection("books")
+db.createCollection("orders")
+db.createCollection("payments")
+
+c. show collections 
+
+-------------
+
+# Question 2 — Insert Documents
+
+Staying with the same bookStoreDB database.
+
+Create 5 book documents in the books collection using insertMany().
+
+Each book document must contain these fields:
+
+book_id
+title
+author
+price
+stock
+genres
+publisher
+
+Requirements
+book_id → Integer
+title → String
+author → String
+price → Double
+stock → Integer
+genres → Array containing at least 2 genres
+publisher → Embedded document containing:
+    name
+    country
+
+##
+db.books.insertMany([
+    {
+        "book_id": 101,
+        "title": "Book1",
+        "author": "Author1",
+        "price": 500.00,
+        "stock": 25,
+        "genres": [
+            "Action",
+            "SciFi"
+        ],
+        "publisher": {
+            "name": "name1",
+            "country": "India"
+        }
+    },
+    {
+        "book_id": 102,
+        "title": "Book2",
+        "author": "Author2",
+        "price": 1050.00,
+        "stock": 15,
+        "genres": [
+            "Romance",
+            "Suspense"
+        ],
+        "publisher": {
+            "name": "name2",
+            "country": "USA"
+        }
+    },
+    {
+        "book_id": 103,
+        "title": "Book3",
+        "author": "Author3",
+        "price": 2450.00,
+        "stock": 8,
+        "genres": [
+            "Thriller",
+            "Action"
+        ],
+        "publisher": {
+            "name": "name3",
+            "country": "Australia"
+        }
+    },
+    {
+        "book_id": 104,
+        "title": "Book4",
+        "author": "Author4",
+        "price": 2000.00,
+        "stock": 12,
+        "genres": [
+            "Thriller",
+            "Romance"
+        ],
+        "publisher": {
+            "name": "name4",
+            "country": "India"
+        }
+    },
+    {
+        "book_id": 105,
+        "title": "Book5",
+        "author": "Author5",
+        "price": 1350.00,
+        "stock": 0,
+        "genres": [
+            "Comedy",
+            "Action"
+        ],
+        "publisher": {
+            "name": "name5",
+            "country": "USA"
+        }
+    }
+])
