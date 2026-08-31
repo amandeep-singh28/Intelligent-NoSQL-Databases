@@ -1456,3 +1456,38 @@ means:
 db.books.deleteMany({})
 // Delete the collection itself
 db.books.drop()
+
+# MongoDB replaceOne()
+replaceOne() is used when you want to replace an entire document with a new document.
+
+- Syntax
+db.collection.replaceOne(
+    { filter },
+    { replacementDocument }
+)
+
+For example:
+
+db.books.replaceOne(
+    { "book_id": 103 },
+    {
+        "book_id": 103,
+        "title": "Data Science",
+        "author": "Rahul",
+        "price": 2500,
+        "stock": 20
+    }
+)
+
+- replaceOne() vs updateOne()
+
+Operation	    Purpose
+updateOne()	    Modify selected fields
+replaceOne()	Replace entire document
+$set	        Change/set specific fields
+$inc	        Increase/decrease numeric value
+$push	        Add element to array
+$pull	        Remove element from array
+
+- Note
+updateOne() changes the document; replaceOne() replaces the document.
