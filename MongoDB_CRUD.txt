@@ -1491,3 +1491,86 @@ $pull	        Remove element from array
 
 - Note
 updateOne() changes the document; replaceOne() replaces the document.
+
+# Upsert in MongoDB
+The word upsert comes from:
+    update + insert
+It means:
+    If the matching document exists → update it.
+    If the matching document does not exist → insert a new document.
+
+1. Normal updateOne()
+Normally:
+    db.books.updateOne(
+        { "book_id": 106 },
+        {
+            $set: {
+                "price": 2500
+            }
+        }
+    )
+Suppose book_id: 106 doesn't exist.
+MongoDB says:
+    No matching document → nothing gets updated.
+So nothing is inserted.
+
+2. Add upsert: true
+Now:
+    db.books.updateOne(
+        { "book_id": 106 },
+        {
+            $set: {
+                "price": 2500
+            }
+        },
+        {
+            upsert: true
+        }
+    )
+Now MongoDB behaves like:
+    Does book_id 106 exist?
+            ↓
+           YES
+            ↓
+          UPDATE
+
+            OR
+
+            NO
+            ↓
+          INSERT
+
+
+- Note
+Atomic operators can be used with upsert.
+For example:
+Example:
+    db.hits1.updateOne(
+        { page: "Landing" },
+        {
+            $inc: {
+                hit: 1
+            }
+        },
+        {
+            upsert: true
+        }
+    )
+
+If Landing doesn't exist:
+    {
+        page: "Landing",
+        hit: 1
+    }
+
+If it already exists with:
+    {
+        page: "Landing",
+        hit: 5
+    }
+
+then it becomes:
+    {
+        page: "Landing",
+        hit
+    }
