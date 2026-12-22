@@ -1,0 +1,54 @@
+**** Joins ****
+What is $lookup?
+
+$lookup is an aggregation stage used to perform a LEFT OUTER JOIN between two collections.
+
+Suppose:
+Students collection
+_id	name
+1	Aman
+2	Rahul
+3	Raj
+
+Marks collection
+student_id	marks
+1	        90
+2	        80
+
+After $lookup:
+name	marks
+Aman	[90]
+Rahul	[80]
+Raj	    []
+
+- Basic Syntax
+{
+    $lookup: {
+        from: "collection2",
+        localField: "field1",
+        foreignField: "field2",
+        as: "outputArray"
+    }
+}
+
+Parameter	        Meaning
+from	        Collection to join
+localField	    Field in the current collection
+foreignField	Matching field in the other collection
+as	            Name of the new output array
+
+
+(i) First $lookup query
+Question: Join students with their respective courses.
+
+db.lookup_students.aggregate([
+    {
+        $lookup: {
+            from: "courses",
+            localField: "courseId",
+            foreignField: "_id",
+            as: "courseDetails"
+        }
+    }
+])
+
