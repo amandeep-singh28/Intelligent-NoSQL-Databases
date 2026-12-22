@@ -1,0 +1,94 @@
+**** Aggregation ****
+It is a pipeline in which we apply multiple operations on documents.
+For example:-
+Average marks per course + Sort them
+
+- Basic syntax
+db.collection.aggregate([
+    { stage1 },
+    { stage2 },
+    { stage3 }
+])
+
+Input Documents → $match (Filter) → $group (Calculate) → $sort (Arrange) → Final Output.
+
+
+(i) $match - Filtering Documents (Similar to where clause) (Used in aggregation pipeline)
+db.students.aggregate([
+    {
+        $match : {
+            branch : "CSE"
+        }
+    }
+])
+
+Normally:
+db.students.find(
+    {
+        "branch" : "CSE"
+    }
+)
+
+- Find students whose marks are greater than 80
+db.students.aggregate([
+    {
+        "$match" : {
+            "marks" : {
+                "$gt" : 80
+            }
+        }
+    }
+])
+
+(ii) $group -> It is used to group documents and give us a aggregated value
+It takes two parameters:-
+- _id – Specifies the field by which documents are grouped.
+- Accumulator Operators – Specify the operation to perform, such as $sum, $avg, $max, $min, etc.
+(Accumulator Operators are those operators which are used inside the $group query)
+
+db.students.aggregate([
+    {
+        "$group" : {
+            "_id" : "$branch",
+            "avgCgpa" : {
+                "$avg" : "$cgpa"
+            }
+        }
+    }
+])
+
+(iii) $sort – Sorting documents
+- 1 = Ascending order
+- -1 = Descending order
+
+db.students.aggregate([
+    {
+        $sort: {
+            cgpa: -1
+        }
+    }
+])
+
+(iv) $limit – Limiting documents
+db.students.aggregate([
+    {
+        $sort: {
+            cgpa: -1
+        }
+    },
+    {
+        $limit: 3
+    }
+])
+
+(v) $project – Selecting fields (Similar to selection columns in SQL)
+db.students.aggregate([
+    {
+        $project: {
+            _id: 0,
+            name: 1,
+            branch: 1,
+            marks: 1
+        }
+    }
+])
