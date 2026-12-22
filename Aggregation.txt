@@ -300,3 +300,91 @@ db.students.aggregate([
         }
     }
 ])
+
+
+Q1. Count the total number of students in each branch.
+
+db.students.aggregate([
+    {
+        "$group" : {
+            "_id" : "$branch",
+            "TotalStudents" : {
+                "$sum" : 1
+            }
+        }
+    }
+])
+
+Q2. Find the total marks of each branch.
+
+db.students.aggregate([
+    {
+        "$group" : {
+            "_id" : "$branch",
+            "TotalMarks" : {
+                "$sum" : "$marks"
+            }
+        }
+    }
+])
+
+Q3. Find the average marks of each branch.
+
+db.students.aggregate([
+    {
+        "$group" : {
+            "_id" : "$branch",
+            "AvgMarks" : {
+                "$avg" : "$marks"
+            }
+        }
+    }
+])
+
+Q4. Find the highest CGPA in each branch.
+
+db.students.aggregate([
+    {
+        "$group" : {
+            "_id" : "$branch",
+            "HighestCGPA" : {
+                "$max" : "$cgpa"
+            }
+        }
+    }
+])
+
+Q5. Find the lowest CGPA in each branch.
+
+db.students.aggregate([
+    {
+        "$group" : {
+            "_id" : "$branch",
+            "MinCGPA" : {
+                "$min" : "$cgpa"
+            }
+        }
+    }
+])
+
+Q6. Find the branch-wise average marks, maximum marks and number of students in a single query.
+
+db.students.aggregate([
+    {
+        "$group" : {
+            "_id" : "$branch",
+            "AverageMarks" : {
+                "$avg" : "$marks"
+            },
+            "MaximumMarks" : {
+                "$max" : "$marks"
+            },
+            "MinimumMarks" : {
+                "$min" : "$marks"
+            },
+            "TotalStudents" : {
+                "$sum" : 1
+            }
+        }
+    }
+])
