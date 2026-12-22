@@ -532,3 +532,98 @@ db.students.aggregate([
     }
 ])
 
+
+Q1. Add a new field called college with value 'LPU' to every student.
+
+db.students.aggregate([
+    {
+        "$addFields" : {
+            "College" : "LPU"
+        }
+    }
+])
+
+Q2. Add a field called bonusMarks by subtracting 50 from marks.
+
+db.students.aggregate([
+    {
+        "$addFields" : {
+            "BonusMarks" : {
+                "$subtract" : ["$marks", 50]
+            }
+        }
+    }
+])
+
+Q3. Add a result field: marks >= 75 means Pass, otherwise Fail.
+
+db.students.aggregate([
+    {
+        "$addFields" : {
+            "Result" : {
+                "$cond" : {
+                    if : {
+                        "$gte" : ["$marks", 75]
+                    },
+                    then : "Pass",
+                    else : "Fail"
+                }
+            }
+        }
+    }
+])
+
+Q4. Assign grades: >=90 A, >=75 B, >=60 C, otherwise D.
+
+db.students.aggregate([
+    {
+        "$addFields" : {
+            "Grade" : {
+                "$cond" : {
+                    if : {
+                        "$gte" : ["$marks", 90]
+                    },
+                    then : "A",
+                    else : {
+                        "$cond" : {
+                            if : {
+                                "$gte" : ["$marks", 75]
+                            },
+                            then : "B",
+                            else : {
+                                "$cond" : {
+                                    if : {
+                                        "$gte" : ["$marks", 60]
+                                    },
+                                    then : "C",
+                                    else : "D"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+])
+
+Q5. Count passed students in each branch (passing marks >= 75).
+
+db.students.aggregate([
+    {
+        "$group" : {
+            "_id" : "$branch",
+            "Passed" : {
+                "$sum" : {
+                    "$cond" : [
+                        {
+                            "$gte" : ["$marks", 75]
+                        },
+                        1,
+                        0
+                    ]
+                }
+            }
+        }
+    }
+])
