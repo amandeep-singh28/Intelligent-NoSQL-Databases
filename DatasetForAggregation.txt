@@ -1,0 +1,77 @@
+(i)
+use UniversityDB
+
+db.students.insertMany([
+    {
+        _id: 1,
+        name: "Amandeep",
+        city: "Haridwar",
+        branch: "CSE",
+        course: "BTech",
+        marks: 92,
+        cgpa: 8.8
+    },
+    {
+        _id: 2,
+        name: "Rahul",
+        city: "Delhi",
+        branch: "CSE",
+        course: "BTech",
+        marks: 85,
+        cgpa: 8.2
+    },
+    {
+        _id: 3,
+        name: "Priya",
+        city: "Punjab",
+        branch: "ECE",
+        course: "BTech",
+        marks: 78,
+        cgpa: 7.6
+    },
+    {
+        _id: 4,
+        name: "Simran",
+        city: "Delhi",
+        branch: "CSE",
+        course: "BCA",
+        marks: 95,
+        cgpa: 9.1
+    },
+    {
+        _id: 5,
+        name: "Ayush",
+        city: "Haridwar",
+        branch: "ECE",
+        course: "BTech",
+        marks: 65,
+        cgpa: 6.8
+    },
+    {
+        _id: 6,
+        name: "Prachi",
+        city: "Punjab",
+        branch: "CSE",
+        course: "BCA",
+        marks: 88,
+        cgpa: 8.5
+    },
+    {
+        _id: 7,
+        name: "Hardeep",
+        city: "Delhi",
+        branch: "ECE",
+        course: "BTech",
+        marks: 72,
+        cgpa: 7.2
+    },
+    {
+        _id: 8,
+        name: "Vanshika",
+        city: "Haridwar",
+        branch: "CSE",
+        course: "BTech",
+        marks: 98,
+        cgpa: 9.4
+    }
+])
