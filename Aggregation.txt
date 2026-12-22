@@ -388,3 +388,147 @@ db.students.aggregate([
         }
     }
 ])
+
+**** $addFields and $cond ****
+
+(i) $addFields – Add new fields
+$addFields adds new fields to existing documents without removing the original fields.
+
+db.students.aggregate([
+    {
+        $addFields: {
+            status: "Active"
+        }
+    }
+])
+
+OR
+
+db.students.updateMany(
+    {},
+    {
+        "$set" : {
+            "status" : "Active"
+        }
+    }
+)
+
+It permanently adds / updates the field to the collection
+
+- We can use $set inside the aggregation stage also
+db.students.aggregate([
+    {
+        $set : {
+            "status" : "Active"
+        }
+    }
+])
+
+It just added the field in the Output not in the original data
+
+(ii) $cond - IF-ELSE condition
+
+- Basic Syntax
+
+{
+    $cond: {
+        if: {condition},
+        then: "value if true",
+        else: "value if false"
+    }
+}
+
+Example: If marks are greater than or equal to 75, assign Pass; otherwise Fail.
+
+db.students.aggregate([
+    {
+        "$addFields" : {
+            "status" : {
+                "$cond" : [
+                    {
+                        "$gte" : [
+                            "$marks" , 75
+                        ]
+                    },
+                    "Pass",
+                    "Fail"
+                ]
+            }
+        }
+    }
+])
+
+(iii) Nested $cond - Multiple Conditions
+Suppose we want to assign grades:
+- Marks >= 90 → A
+- Marks >= 75 → B
+- Marks >= 60 → C
+- Otherwise → D
+
+db.students.aggregate([
+    {
+        $addFields : {
+            "grade" : {
+                "$cond" : {
+                    if : {
+                        "$gte" : ["$marks", 90]
+                    },
+                    then : "A",
+                    else : {
+                        "$cond" : {
+                            if : {
+                                "gte" : ["$marks", 75]
+                            },
+                            then : "B",
+                            else : {
+                                "$cond" : {
+                                    if : {
+                                        "gte" : ["$marks", 60]
+                                    },
+                                    then : "C",
+                                    else : "D"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+])
+
+(iv) Conditional aggregation using $group + $cond 
+
+Example -  Count how many students passed and how many failed in each branch.
+Passing criteria: Marks >= 75.
+
+db.students.aggregate([
+    {
+        "$group" : {
+            "_id" : "$branch",
+            "Passed" : {
+                "$sum" : {
+                    "$cond" : [
+                        {
+                            "$gte" : ["$marks", 75]
+                        },
+                        1,
+                        0
+                    ]
+                }
+            },
+            "Faild" : {
+                "$sum" : {
+                    "$cond" : [
+                        {
+                            "$lt" : ["$marks", 75]
+                        },
+                        1,
+                        0
+                    ]
+                }
+            }
+        }
+    }
+])
+
