@@ -75,3 +75,20 @@ db.students.insertMany([
         cgpa: 9.4
     }
 ])
+
+(ii)
+use UniversityDB
+
+db.lookup_students.insertMany([
+    {_id: 1, name: "Amandeep", branch: "CSE", courseId: 101},
+    {_id: 2, name: "Rahul", branch: "CSE", courseId: 102},
+    {_id: 3, name: "Priya", branch: "ECE", courseId: 101},
+    {_id: 4, name: "Simran", branch: "CSE", courseId: 103},
+    {_id: 5, name: "Ayush", branch: "ECE", courseId: 104}
+])
+
+db.courses.insertMany([
+    {_id: 101, courseName: "Data Science", fees: 150000},
+    {_id: 102, courseName: "Web Development", fees: 120000},
+    {_id: 103, courseName: "Artificial Intelligence", fees: 180000}
+])
