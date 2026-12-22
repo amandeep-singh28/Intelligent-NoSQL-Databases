@@ -92,3 +92,77 @@ db.students.aggregate([
         }
     }
 ])
+
+Q1. Display all students belonging to ECE.
+
+db.students.aggregate([
+    {
+        "$match" : {
+            "branch" : "ECE"
+        }
+    }
+])
+
+Q2. Find students whose CGPA is greater than 8.
+
+db.students.aggregate([
+    {
+        "$match" : {
+            "cgpa" : {
+                "$gt" : 8
+            }
+        }
+    }
+])
+
+Q3. Display students sorted by marks in ascending order.
+
+db.students.aggregate([
+    {
+        "$sort" : {
+            "marks" : 1
+        }
+    }
+])
+
+Q4. Display the top 2 students based on marks.
+
+db.students.aggregate([
+    {
+        "$sort" : {
+            "marks" : -1
+        }
+    },
+    {
+        "$limit" : 2 
+    }
+])
+
+Q5. Display only name and city, hide _id.
+
+db.students.aggregate([
+    {
+        "$project" : {
+            "_id" : 0,
+            "name" : 1,
+            "city" : 1
+        }
+    }
+])
+
+Q6. Find all CSE students having marks greater than 85.
+
+db.students.aggregate([
+    {
+        "$match" : {
+            "branch" : "CSE"
+        }
+    },
+    {
+        "$match" : {
+            "marks" : {
+                "$gt" : 85
+            }
+        }
+    }
+])
