@@ -166,3 +166,137 @@ db.students.aggregate([
         }
     }
 ])
+
+OR
+
+db.students.aggregate([
+    {
+        "$match" : {
+            "branch" : "CSE",
+            "marks" : {
+                "$gt" : 85
+            }
+        }
+    }
+])
+
+**** $group and Accumalators ****
+
+$group is used to group documents based on a common field and perform calculations on those groups.
+
+- Basic Syntax:
+db.collection.aggregate([
+    {
+        $group: {
+            _id: "$fieldName",
+            result: {$accumulator: "$anotherField"}
+        }
+    }
+])
+
+(i) $sum – Calculate total
+Example 1 : Total marks of each branch
+
+db.students.aggregate([
+    {
+        "$group" : {
+            "_id" : "$branch",
+            "TotalMarks" : {
+                "$sum" : "$marks"
+            }
+        }
+    }
+])
+
+Example 2: Count students in each branch
+
+db.students.aggregate([
+    {
+        "$group" : {
+            "_id" : "$branch",
+            "TotalStudents" : {
+                "$sum" : 1
+            }
+        }
+    }
+])
+
+(ii) $avg – Calculate average
+Find average CGPA of each branch.
+
+db.students.aggregate([
+    {
+        "$group" : {
+            "_id" : "$branch",
+            "AvgCGPA" : {
+                "$avg" : "$cgpa"
+            }
+        }
+    }
+])
+
+(iii) $max – Find maximum value
+Find highest marks in each branch.
+
+db.students.aggregate([
+    {
+        "$group" : {
+            "_id" : "$branch",
+            "MaxMarks" : {
+                "$max" : "$marks"
+            }
+        }
+    }
+])
+
+(iv) $min – Find minimum value
+Find lowest marks in each branch.
+
+db.students.aggregate([
+    {
+        "$group" : {
+            "_id" : "$branch",
+            "MinMarks" : {
+                "$min" : "$marks"
+            }
+        }
+    }
+])
+
+(v) $first – First value in a group
+Example: First students name in each branch (alphabetically).
+
+db.students.aggregate([
+    {
+        "$sort" : {
+            "name" : 1
+        }
+    },
+    {
+        "$group" : {
+            "_id" : "$branch",
+            "FirstName" : {
+                "$first" : "$name"
+            }
+        }
+    }
+])
+
+(vi) $last – Last value in a group
+Returns the last value encountered in each group.
+
+db.students.aggregate([
+    {
+        "$sort" : {
+            "name" : 1
+        }
+    },
+    {
+        "$group" : {
+            "_id" : "$branch",
+            "FirstName" : {
+                "$last" : "$name"
+            }
+        }
+    }
+])
