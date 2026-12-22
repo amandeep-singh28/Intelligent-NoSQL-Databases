@@ -52,3 +52,73 @@ db.lookup_students.aggregate([
     }
 ])
 
+Q1. Write a query to join lookup_students with courses using courseId and _id. Store the result in courseInfo.
+
+db.lookup_students.aggregate([
+    {
+        "$lookup" : {
+            "from" : "courses",
+            "localField" : "courseId",
+            "foreignField" : "_id",
+            "as" : "courseInfo"
+        }
+    }
+])
+
+Q2. Join lookup_students with courses and display only student name and courseInfo.
+
+db.lookup_students.aggregate([
+    {
+        "$lookup" : {
+            "from" : "courses",
+            "localField" : "courseId",
+            "foreignField" : "_id",
+            "as" : "courseInfo"
+        }
+    },
+    {
+        "$project" : {
+            "_id" : 0,
+            "name" : 1,
+            "courseInfo" : 1
+        }
+    }
+])
+
+Q3. Join the collections and sort students by name in ascending order.
+
+db.lookup_students.aggregate([
+    {
+        "$lookup" : {
+            "from" : "courses",
+            "localField" : "courseId",
+            "foreignField" : "_id",
+            "as" : "courseInfo"
+        }
+    },
+    {
+        "$sort" : {
+            "name" : 1
+        }
+    }
+])
+
+Q4. Join the collections and find students whose course fees are greater than 140000.
+
+db.lookup_students.aggregate([
+    {
+        $lookup: {
+            from: "courses",
+            localField: "courseId",
+            foreignField: "_id",
+            as: "courseDetails"
+        }
+    },
+    {
+        $match : {
+            "courseDetails.fees" : {
+                "$gt" : 140000
+            }
+        }
+    }
+])
