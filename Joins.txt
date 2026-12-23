@@ -310,3 +310,103 @@ db.lookup_students.aggregate([
         }
     }
 ])
+
+
+**** Advanced $group ****
+(i) $push – Store multiple values in an array
+You already know that $group combines documents into groups.
+But what if we want to collect the names of all students belonging to each branch?
+That's where $push comes in.
+
+Question: Display all student names branch-wise.
+
+db.students.aggregate([
+    {
+        $group: {
+            _id: "$branch",
+            studentNames: {
+                $push: "$name"
+            }
+        }
+    }
+])
+
+Understand: $push collects values from all documents in a group and stores them in an array.
+
+$push with multiple fields
+We can also collect multiple fields as an object.
+db.students.aggregate([
+    {
+        $group: {
+            _id: "$branch",
+            students: {
+                $push: {
+                    name: "$name",
+                    marks: "$marks",
+                    cgpa: "$cgpa"
+                }
+            }
+        }
+    }
+])
+
+(ii) $first – Get the first value
+$first returns the first value encountered in a group.
+
+Question: Find the first student name in each branch alphabetically.
+db.students.aggregate([
+    {
+        $sort: {
+            name: 1
+        }
+    },
+    {
+        $group: {
+            _id: "$branch",
+            firstStudent: {
+                $first: "$name"
+            }
+        }
+    }
+])
+
+(iii). $last – Get the last value
+Returns the last value encountered in a group.
+
+Question: Find the last student name alphabetically in each branch.
+db.students.aggregate([
+    {
+        $sort: {
+            name: 1
+        }
+    },
+    {
+        $group: {
+            _id: "$branch",
+            lastStudent: {
+                $last: "$name"
+            }
+        }
+    }
+])
+
+Question: Find the highest-scoring student in every branch along with their marks.
+
+db.students.aggregate([
+    {
+        "$sort" : {
+            "marks" : -1
+        }
+    },
+    {
+        $group : {
+            "_id" : "$branch",
+            "StudentName" : {
+                "$first" : "$name"
+            },
+            "Marks" : {
+                "$first" : "$marks"
+            }
+        }
+    }
+])
