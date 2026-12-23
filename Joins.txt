@@ -122,3 +122,89 @@ db.lookup_students.aggregate([
         }
     }
 ])
+
+**** Unwind ****
+$unwind is used to convert an array into separate documents, creating one document for each array element.
+
+Example:
+Before $unwind:
+
+{
+    name: "Aman",
+    subjects: ["Python", "Java", "MongoDB"]
+}
+
+After $unwind:
+
+{ name: "Aman", subjects: "Python" }
+{ name: "Aman", subjects: "Java" }
+{ name: "Aman", subjects: "MongoDB" }
+
+(i) $lookup + $unwind
+
+db.lookup_students.aggregate([
+    {
+        $lookup: {
+            from: "courses",
+            localField: "courseId",
+            foreignField: "_id",
+            as: "courseInfo"
+        }
+    },
+    {
+        $unwind: "$courseInfo"
+    }
+])
+
+Important: Ayush will disappear from this output because his courseInfo array is empty. By default, $unwind removes documents with empty or missing arrays.
+
+(ii) $lookup + $unwind + $project
+
+Display student name, course name and course fees.
+
+db.lookup_students.aggregate([
+    {
+        "$lookup" : {
+            "from" : "courses",
+            "localField" : "courseId",
+            "foreignField" : "_id",
+            "as" : "courseDetails"
+        }
+    },
+    {
+        "$unwind" : "$courseDetails"
+    },
+    {
+        "$project" : {
+            "_id" : 0,
+            "name" : 1,
+            "courseName" : "$courseDetails.courseName",
+            "courseFees" : "$courseDetails.fees" 
+        }
+    }
+])
+
+OR
+
+db.lookup_students.aggregate([
+    {
+        "$lookup" : {
+            "from" : "courses",
+            "localField" : "courseId",
+            "foreignField" : "_id",
+            "as" : "courseDetails"
+        }
+    },
+    {
+        "$unwind" : "$courseDetails"
+    },
+    {
+        "$project" : {
+            "_id" : 0,
+            "name" : 1,
+            "$courseDetails.courseName" : 1,
+            "$courseDetails.fees : 1" 
+        }
+    }
+])
+
