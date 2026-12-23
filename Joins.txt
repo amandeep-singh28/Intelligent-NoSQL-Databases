@@ -1002,3 +1002,201 @@ db.courses_duration_demo.aggregate([
   }
 ])
 
+Q1. Find the total number of students for each course and duration.
+
+db.students_duration_demo.aggregate([
+    {
+        "$lookup" : {
+            "from" : "courses_duration_demo",
+            "localField" : "name",
+            "foreignField" : "studentName",
+            "as" : "studentDetails"
+        }
+    },
+    {
+        "$unwind" : "$studentDetails"
+    },
+    {
+        "$group" : {
+            "_id" : {
+                "course" : "$studentDetails.course",
+                "duration" : "$studentDetails.duration"
+            },
+            "TotalStudents" : {
+                "$sum" : 1
+            }
+        }
+    }
+])
+
+Q2. Find the average marks for each course and duration.
+
+db.students_duration_demo.aggregate([
+    {
+        "$lookup" : {
+            "from" : "courses_duration_demo",
+            "localField" : "name",
+            "foreignField" : "studentName",
+            "as" : "studentDetails"
+        }
+    },
+    {
+        "$unwind" : "$studentDetails"
+    },
+    {
+        "$group" : {
+            "_id" : {
+                "course" : "$studentDetails.course",
+                "duration" : "$studentDetails.duration"
+            },
+            "AverageMarks" : {
+                "$avg" : "$marks"
+            }
+        }
+    }
+])
+
+Q3. Find the maximum marks for each course and duration.
+
+db.students_duration_demo.aggregate([
+    {
+        "$lookup" : {
+            "from" : "courses_duration_demo",
+            "localField" : "name",
+            "foreignField" : "studentName",
+            "as" : "studentDetails"
+        }
+    },
+    {
+        "$unwind" : "$studentDetails"
+    },
+    {
+        "$group" : {
+            "_id" : {
+                "course" : "$studentDetails.course",
+                "duration" : "$studentDetails.duration"
+            },
+            "MaxMarks" : {
+                "$max" : "$marks"
+            }
+        }
+    }
+])
+
+Q4. Find the minimum marks for each course and duration.
+
+db.students_duration_demo.aggregate([
+    {
+        "$lookup" : {
+            "from" : "courses_duration_demo",
+            "localField" : "name",
+            "foreignField" : "studentName",
+            "as" : "studentDetails"
+        }
+    },
+    {
+        "$unwind" : "$studentDetails"
+    },
+    {
+        "$group" : {
+            "_id" : {
+                "course" : "$studentDetails.course",
+                "duration" : "$studentDetails.duration"
+            },
+            "MinMarks" : {
+                "$min" : "$marks"
+            }
+        }
+    }
+])
+
+Q5. Display course, duration, total students, average marks and maximum marks together.
+
+db.students_duration_demo.aggregate([
+    {
+        "$lookup" : {
+            "from" : "courses_duration_demo",
+            "localField" : "name",
+            "foreignField" : "studentName",
+            "as" : "studentDetails"
+        }
+    },
+    {
+        "$unwind" : "$studentDetails"
+    },
+    {
+        "$group" : {
+            "_id" : {
+                "course" : "$studentDetails.course",
+                "duration" : "$studentDetails.duration"
+            },
+            "TotalStudents" : {
+                "$sum" : 1
+            },
+            "AverageMarks" : {
+                "$avg" : "$marks"
+            },
+            "MaxMarks" : {
+                "$max" : "$marks"
+            }
+        }
+    },
+    {
+        "$project" : {
+            "_id" : 0,
+            "course" : "$_id.course",
+            "duration" : "$_id.duration",
+            "TotalStudents" : 1,
+            "AverageMarks" : 1,
+            "MaxMarks" : 1
+        }
+    }
+])
+
+Q6. Sort the result by average marks in descending order.
+
+db.students_duration_demo.aggregate([
+    {
+        "$lookup" : {
+            "from" : "courses_duration_demo",
+            "localField" : "name",
+            "foreignField" : "studentName",
+            "as" : "studentDetails"
+        }
+    },
+    {
+        "$unwind" : "$studentDetails"
+    },
+    {
+        "$group" : {
+            "_id" : {
+                "course" : "$studentDetails.course",
+                "duration" : "$studentDetails.duration"
+            },
+            "TotalStudents" : {
+                "$sum" : 1
+            },
+            "AverageMarks" : {
+                "$avg" : "$marks"
+            },
+            "MaxMarks" : {
+                "$max" : "$marks"
+            }
+        }
+    },
+    {
+        "$project" : {
+            "_id" : 0,
+            "course" : "$_id.course",
+            "duration" : "$_id.duration",
+            "TotalStudents" : 1,
+            "AverageMarks" : 1,
+            "MaxMarks" : 1
+        }
+    },
+    {
+        "$sort" : {
+            "AverageMarks" : -1
+        }
+    }
+])
