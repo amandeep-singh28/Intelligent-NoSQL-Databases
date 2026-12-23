@@ -208,3 +208,105 @@ db.lookup_students.aggregate([
     }
 ])
 
+Q1. Join lookup_students with courses and apply $unwind on courseInfo.
+
+db.lookup_students.aggregate([
+    {
+        "$lookup" : {
+            "from" : "courses",
+            "localField" : "courseId",
+            "foreignField" : "_id",
+            "as" : "courseInfo"
+        }
+    },
+    {
+        "$unwind" : "$courseInfo"
+    }
+])
+
+Q2. Perform the same join but preserve students with empty courseInfo arrays.
+
+db.lookup_students.aggregate([
+    {
+        "$lookup" : {
+            "from" : "courses",
+            "localField" : "courseId",
+            "foreignField" : "_id",
+            "as" : "courseInfo"
+        }
+    }
+])
+
+OR
+
+db.lookup_students.aggregate([
+    {
+        $lookup: {
+            from: "courses",
+            localField: "courseId",
+            foreignField: "_id",
+            as: "courseInfo"
+        }
+    },
+    {
+        $unwind: {
+            path: "$courseInfo",
+            preserveNullAndEmptyArrays: true
+        }
+    }
+])
+
+
+Q3. Display only student name, courseName and fees after joining and unwinding.
+
+db.lookup_students.aggregate([
+    {
+        "$lookup" : {
+            "from" : "courses",
+            "localField" : "courseId",
+            "foreignField" : "_id",
+            "as" : "courseInfo"
+        }
+    },
+    {
+        "$unwind" : "$courseInfo"
+    },
+    {
+        "$project" : {
+            "_id" : 0,
+            "name" : 1,
+            "courseName" : "$courseInfo.courseName",
+            "fees" : "$courseInfo.fees"
+        }
+    }
+])
+
+Q4. Find students with course fees greater than 140000 and display only their name and courseName.
+
+db.lookup_students.aggregate([
+    {
+        "$lookup" : {
+            "from" : "courses",
+            "localField" : "courseId",
+            "foreignField" : "_id",
+            "as" : "courseInfo"
+        }
+    },
+    {
+        "$unwind" : "$courseInfo"
+    },
+    {
+        "$match" : {
+            "courseInfo.fees" : {
+                "$gt" : 140000
+            }
+        }
+    },
+    {
+        "$project" : {
+            "_id" : 0,
+            "name" : 1,
+            "courseName" : "$courseInfo.courseName",
+        }
+    }
+])
