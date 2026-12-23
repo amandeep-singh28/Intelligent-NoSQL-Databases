@@ -951,3 +951,54 @@ db.courses.aggregate([
         "$out" : "CourseSummary"
     }
 ])
+
+**** $group by multiple fields ****
+
+Students collection
+db.students_duration_demo.insertMany([
+  {name: "Aman", marks: 90},
+  {name: "Rahul", marks: 80},
+  {name: "Priya", marks: 85},
+  {name: "Simran", marks: 95},
+  {name: "Ayush", marks: 75}
+])
+
+
+Courses collection
+db.courses_duration_demo.insertMany([
+  {studentName: "Aman", course: "Data Science", duration: "6 Months"},
+  {studentName: "Rahul", course: "Data Science", duration: "6 Months"},
+  {studentName: "Priya", course: "Data Science", duration: "12 Months"},
+  {studentName: "Simran", course: "AI", duration: "12 Months"},
+  {studentName: "Ayush", course: "AI", duration: "12 Months"}
+])
+
+Find the total students and average marks for every course and duration combination.
+db.courses_duration_demo.aggregate([
+  {
+    $lookup: {
+      from: "students_duration_demo",
+      localField: "studentName",
+      foreignField: "name",
+      as: "studentDetails"
+    }
+  },
+  {
+    $unwind: "$studentDetails"
+  },
+  {
+    $group: {
+      _id: {
+        course: "$course",
+        duration: "$duration"
+      },
+      totalStudents: {
+        $sum: 1
+      },
+      averageMarks: {
+        $avg: "$studentDetails.marks"
+      }
+    }
+  }
+])
+
