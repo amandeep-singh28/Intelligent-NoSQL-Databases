@@ -410,3 +410,117 @@ db.students.aggregate([
         }
     }
 ])
+
+Q1. Display all student names branch-wise using $push.
+
+db.students.aggregate([
+    {
+        "$group" : {
+            "_id" : "$branch",
+            "name" : {
+                "$push" : "$name"
+            }
+        }
+    }
+])
+
+Q2. Display student names and marks together in an array for each branch.
+
+db.students.aggregate([
+    {
+        "$group" : {
+            "_id" : "$branch",
+            "students" : {
+                "$push" : {
+                    "name" : "$name",
+                    "marks" : "$marks"
+                }
+            }
+        }
+    }
+])
+
+Q3. Find the first student alphabetically in each branch.
+
+db.students.aggregate([
+    {
+        "$sort" : {
+            "name" : 1
+        }
+    },
+    {
+        "$group" : {
+            "_id" : "$branch",
+            "FirstName" : {
+                "$first" : "$name"
+            }
+        }
+    }
+])
+
+Q4. Find the last student alphabetically in each branch.
+
+db.students.aggregate([
+    {
+        "$sort" : {
+            "name" : 1
+        }
+    },
+    {
+        "$group" : {
+            "_id" : "$branch",
+            "LastName" : {
+                "$last" : "$name"
+            }
+        }
+    }
+])
+
+Q5. Find the topper of each branch with their name and marks.
+
+db.students.aggregate([
+    {
+        "$sort" : {
+            "marks" : -1
+        }
+    },
+    {
+        "$group" : {
+            "_id" : "$branch",
+            "name" : {
+                "$first" : "$name"
+            },
+            "marks" : {
+                "$first" : "$marks"
+            }
+        }
+    }
+])
+
+Q6. Find the topper and lowest scorer of each branch in a single query.
+
+db.students.aggregate([
+    {
+        "$sort" : {
+            "marks" : -1
+        }
+    },
+    {
+        "$group" : {
+            "_id" : "$branch",
+            "Topper" : {
+                "$first" : "$name"
+            },
+            "Toppermarks" : {
+                "$first" : "$marks"
+            },
+            "LowestScorerName" : {
+                "$last" : "$name"
+            },
+            "LowestScorermarks" : {
+                "$last" : "$marks"
+            }
+            
+        }
+    }
+])
