@@ -1,0 +1,87 @@
+**** Joining Three Collections ****
+
+Imagine we have an online shopping database with three collections:
+1. users_demo – customer details.
+2. products_demo – product details.
+3. orders_demo – orders placed by customers.
+
+Collection 1: Users
+db.users_demo.insertMany([
+  {_id: 1, name: "Aman"},
+  {_id: 2, name: "Rahul"},
+  {_id: 3, name: "Priya"}
+])
+
+
+Collection 2: Products
+db.products_demo.insertMany([
+  {product_id: 1, name: "Laptop"},
+  {product_id: 2, name: "Mouse"},
+  {product_id: 3, name: "Keyboard"}
+])
+
+
+Collection 3: Orders
+db.orders_demo.insertMany([
+  {order_id: 101, user_id: 1, product_id: 1, price: 1000},
+  {order_id: 102, user_id: 1, product_id: 2, price: 5000},
+  {order_id: 103, user_id: 2, product_id: 3, price: 10000}
+])
+
+
+- Start from orders_demo
+
+db.orders_demo.aggregate([
+    {
+        "$lookup" : {
+            "from" : "products_demo",
+            "localField" : "product_id",
+            "foreignField" : "product_id",
+            "as" : "products"
+        }
+    },
+    {
+        "$lookup" : {
+            "from" : "users_demo",
+            "localField" : "user_id",
+            "foreignField" : "_id",
+            "as" : "users"
+        }
+    }
+])
+
+- $unwind and $project
+
+db.orders_demo.aggregate([
+    {
+        "$lookup" : {
+            "from" : "products_demo",
+            "localField" : "product_id",
+            "foreignField" : "product_id",
+            "as" : "products"
+        }
+    },
+    {
+        "$lookup" : {
+            "from" : "users_demo",
+            "localField" : "user_id",
+            "foreignField" : "_id",
+            "as" : "users"
+        }
+    },
+    {
+        "$unwind" : "$products"
+    },
+    {
+        "$unwind" : "$users"
+    },
+    {
+        "$project" : {
+            "_id" : 0,
+            "order_id" : 1,
+            "price" : 1,
+            "userName" : "$user.name",
+            "productName" : "$product.name"
+        }
+    }
+])
