@@ -92,3 +92,29 @@ db.courses.insertMany([
     {_id: 102, courseName: "Web Development", fees: 120000},
     {_id: 103, courseName: "Artificial Intelligence", fees: 180000}
 ])
+
+
+db.lookup_students.updateOne(
+    {name: "Amandeep"},
+    {$set: {marks: 92}}
+)
+
+db.lookup_students.updateOne(
+    {name: "Rahul"},
+    {$set: {marks: 85}}
+)
+
+db.lookup_students.updateOne(
+    {name: "Priya"},
+    {$set: {marks: 78}}
+)
+
+db.lookup_students.updateOne(
+    {name: "Simran"},
+    {$set: {marks: 95}}
+)
+
+db.lookup_students.updateOne(
+    {name: "Ayush"},
+    {$set: {marks: 65}}
+)

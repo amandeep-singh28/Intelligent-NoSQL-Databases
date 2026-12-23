@@ -524,3 +524,233 @@ db.students.aggregate([
         }
     }
 ])
+
+**** Complex Aggregation Pipeline **** 
+
+1. Course-wise student count and average marks
+
+Question: Find the total number of students and average marks in each course.
+
+db.courses.aggregate([
+    {
+        $lookup: {
+            from: "lookup_students",
+            localField: "_id",
+            foreignField: "courseId",
+            as: "studentDetails"
+        }
+    },
+    {
+        $unwind: "$studentDetails"
+    },
+    {
+        $group: {
+            _id: "$courseName",
+            totalStudents: {$sum: 1},
+            avgMarks: {$avg: "$studentDetails.marks"}
+        }
+    }
+])
+
+
+2. Filter courses based on average marks
+Question: Find courses whose average student marks are greater than or equal to 80.
+
+db.courses.aggregate([
+    {
+        $lookup: {
+            from: "lookup_students",
+            localField: "_id",
+            foreignField: "courseId",
+            as: "studentDetails"
+        }
+    },
+    {
+        $unwind: "$studentDetails"
+    },
+    {
+        $group: {
+            _id: "$courseName",
+            avgMarks: {$avg: "$studentDetails.marks"}
+        }
+    },
+    {
+        $match: {
+            avgMarks: {$gte: 80}
+        }
+    }
+])
+
+3. Count high achievers in each course
+Question: A student is a high achiever if marks are greater than or equal to 80. Count high achievers in every course.
+
+db.courses.aggregate([
+    {
+        "$lookup" : {
+            "from" : "lookup_students",
+            "localField" : "_id",
+            "foreignField" : "courseId",
+            "as" : "studentDetails"
+        }
+    },
+    {
+        "$unwind" : "$studentDetails"
+    },
+    {
+        "$group" : {
+            "_id" : "$courseName",
+            "highAchievers" : {
+                "$sum" : {
+                    "$cond" : {
+                        if : {
+                            "$gte" : ["$studentDetails.marks", 80]
+                        },
+                        then : 1,
+                        else : 0
+                    }
+                }
+            }
+        }
+    }
+])
+
+4. Count total students and high achievers together
+
+db.courses.aggregate([
+    {
+        "$lookup" : {
+            "from" : "lookup_students",
+            "localField" : "_id",
+            "foreignField" : "courseId",
+            "as" : "studentDetails"
+        }
+    },
+    {
+        "$unwind" : "$studentDetails"
+    },
+    {
+        "$group" : {
+            "_id" : "$courseName",
+            "TotalStudents" : {
+                "$sum" : 1
+            },
+            "highAchievers" : {
+                "$sum" : {
+                    "$cond" : {
+                        if : {
+                            "$gte" : ["$studentDetails.marks", 80]
+                        },
+                        then : 1,
+                        else : 0
+                    }
+                }
+            }
+        }
+    }
+])
+
+5. Find the course with the highest average marks
+Question: Identify the course whose students have the highest average marks.
+
+db.courses.aggregate([
+    {
+        $lookup: {
+            from: "lookup_students",
+            localField: "_id",
+            foreignField: "courseId",
+            as: "studentDetails"
+        }
+    },
+    {
+        $unwind: "$studentDetails"
+    },
+    {
+        $group: {
+            _id: "$courseName",
+            averageMarks: {
+                $avg: "$studentDetails.marks"
+            }
+        }
+    },
+    {
+        $sort: {
+            averageMarks: -1
+        }
+    },
+    {
+        $limit: 1
+    }
+])
+
+6. Calculate performance range
+Question: Find the highest marks, lowest marks and performance range for every course.
+
+Performance range = Highest marks − Lowest marks.
+
+db.courses.aggregate([
+    {
+        "$lookup" : {
+            "from" : "lookup_students",
+            "localField" : "_id",
+            "foreignField" : "courseId",
+            "as" : "studentDetails"
+        }
+    },
+    {
+        "$unwind" : "$studentDetails"
+    },
+    {
+        "$group" : {
+            "_id" : "$courseName",
+            "highestMarks" : {
+                "$max" : "$studentDetails.marks"
+            },
+            "lowestMarks" : {
+                "$min" : "$studentDetails.marks"
+            }
+        }
+    },
+    {
+        "$project" : {
+            "_id" : 0,
+            "courseName" : "$_id",
+            "highestMarks" : 1,
+            "lowestMarks" : 1,
+            "performanceRange" : {
+                $subtract : ["$highestMarks", "$lowestMarks"]
+            }
+        }
+    }
+])
+
+7. $out – Store aggregation results in a collection
+
+db.courses.aggregate([
+    {
+        $lookup: {
+            from: "lookup_students",
+            localField: "_id",
+            foreignField: "courseId",
+            as: "studentDetails"
+        }
+    },
+    {
+        $unwind: "$studentDetails"
+    },
+    {
+        $group: {
+            _id: "$courseName",
+            totalStudents: {$sum: 1},
+            averageMarks: {$avg: "$studentDetails.marks"},
+            highestMarks: {$max: "$studentDetails.marks"},
+            lowestMarks: {$min: "$studentDetails.marks"}
+        }
+    },
+    {
+        $out: "CourseReport"
+    }
+])
+
+Now execute:
+db.CourseReport.find()
+
