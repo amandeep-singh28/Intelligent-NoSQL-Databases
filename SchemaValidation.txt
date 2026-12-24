@@ -282,3 +282,63 @@ warn -> It accepts the document, but it gives us a warning
 
 Q5. What is collMod used for?
 collMod stands for Collection Modification, it used when we want to update the validation rules in our existing validation schema.
+
+
+**** Advanced Schema Validation ****
+
+- Array Validation
+Suppose we're creating a student database. Each student must have skills such as Python, Java, MongoDB, etc.
+
+We want these conditions:
+1. skills must be an array.
+2. It must contain at least 1 skill.
+3. It can contain maximum 5 skills.
+4. Every skill must be a string.
+1. Understand the keywords
+
+Keyword	                    Meaning
+bsonType: "array"	    Field must be an array
+minItems: 1	            Minimum 1 element
+maxItems: 5	            Maximum 5 elements
+items	                Defines validation for each array element
+
+- Create collection with array validation
+db.createCollection("skills_validation", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: ["name", "skills"],
+
+      properties: {
+        name: {
+          bsonType: "string"
+        },
+
+        skills: {
+          bsonType: "array",
+          minItems: 1,
+          maxItems: 5,
+          items: {
+            bsonType: "string"
+          }
+        }
+      }
+    }
+  },
+  validationAction: "error"
+})
+
+- Test the documents
+Valid
+db.skills_validation.insertOne({
+  name: "Amandeep",
+  skills: ["Python", "Java", "MongoDB"]
+})
+
+
+Invalid
+db.skills_validation.insertOne({
+  name: "Rahul",
+  skills: [] # Minimum 1 item is required
+})
+
