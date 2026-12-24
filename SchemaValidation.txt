@@ -73,6 +73,28 @@ strict	    Applies validation to all inserts and updates.
 moderate	Applies validation to new documents and updates to documents that already satisfy validation.
 off	        Disables validation.
 
+Step 1: Before applying validation, you insert Rahul:
+{ name: "Rahul", age: 15 }
+
+
+Step 2: Now you apply a validation rule: age >= 18.
+
+Step 3: You try to update Rahul's name:
+db.students.updateOne(
+    { name: "Rahul" },
+    { $set: { name: "Rahul Sharma" } }
+)
+
+
+What happens?
+Validation Level	Result
+Moderate	Allowed
+Strict	Rejected
+Why?
+- Moderate ignores validation for existing documents that already violate the rules.
+- Strict checks every update, even on old documents.
+
+
 Strict is the default validation level.
 
 - Validation actions
@@ -167,3 +189,96 @@ collMod = Collection Modification.
 
 It allows us to change the validation configuration of an existing collection.
 
+Q1. Create a collection employees with these rules:
+- emp_id → integer, required.
+- name → string, required.
+- age → integer, minimum 18.
+- salary → double.
+- department → only HR, IT, Sales.
+
+db.createCollection("employees", {
+    "validator" : {
+        "$jsonSchema" : {
+            "bsonType" : "object",
+            "required" : ["emp_id", "name"],
+            "properties" : {
+                "emp_id" : {
+                    "bsonType" : "int"
+                },
+                "name" : {
+                    "bsonType" : "string"
+                },
+                "age" : {
+                    "bsonType" : "int",
+                    "minimum" : 18
+                },
+                "salary" : {
+                    "bsonType" : "double"
+                },
+                "department" : {
+                    "bsonType" : "string",
+                    "enum" : ["HR", "IT", "Sales"]
+                }
+            }
+        }
+    },
+    "validationAction" : "error",
+    "validationLevel" : "strict"
+})
+
+db.getCollectionInfos({
+    "name" : "employees"
+})
+
+Q2. Create a collection products_validation with:
+- Name → string, required.
+- Price → double, minimum 1.
+- Stock → integer, minimum 0, maximum 500.
+- Category → Electronics, Clothing, Grocery.
+
+db.createCollection("products_validation", {
+    "validator" : {
+        "$jsonSchema" : {
+            "bsonType" : "object",
+            "required" : ["Name"],
+            "properties" : {
+                "Name" : {
+                    "bsonType" : "string"
+                },
+                "Price" : {
+                    "bsonType" : "double",
+                    "minimum" : 1
+                },
+                "Stock" : {
+                    "bsonType" : "int",
+                    "minimum" : 0,
+                    "maximum" : 500
+                },
+                "Category" : {
+                    "bsonType" : "string",
+                    "enum" : ["Electronics", "Clothing", "Grocery"]
+                }
+            }
+        }
+    },
+    "validationAction" : "error",
+    "validationLevel" : "strict"
+})
+
+db.getCollectionInfos({
+    "name" : "products_validation"
+})
+
+Q3. What is the difference between strict, moderate and off?
+
+strict -> It checks rules on every insert and update
+moderate -> Suppose a we have created a document before applying validation rules, later we have enforced the rules onto it. So under "moderate" the values can be updated.
+off -> No rules are checked
+
+Q4. Difference between error and warn?
+
+error -> It rejects the document, if it does not pass the rules
+warn -> It accepts the document, but it gives us a warning
+
+Q5. What is collMod used for?
+collMod stands for Collection Modification, it used when we want to update the validation rules in our existing validation schema.
