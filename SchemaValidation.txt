@@ -389,3 +389,82 @@ db.createCollection("students_array", {
         }
     }
 })
+
+**** Pattern Validation ****
+- What is Pattern Validation?
+Sometimes checking only the data type isn't enough.
+
+For example:
+email: {
+    bsonType: "string"
+}
+
+
+This accepts all strings, including:
+- "aman@gmail.com"
+- "hello"
+- "12345"
+- "abc"
+But we want MongoDB to check whether the string follows a particular format.
+
+Email validation using Regex
+email: {
+    bsonType: "string",
+    pattern: "^.+@.+\\..+$"
+}
+
+
+Let's break it down:
+Symbol	    Meaning
+^	    Start of string
+.	    Any character
++	    One or more occurrences
+@	    Must contain @
+\\.	    Literal dot .
+$	    End of string
+
+- Let's create a collection called users_pattern.
+
+db.createCollection("users_pattern", {
+    validator: {
+        $jsonSchema: {
+            bsonType: "object",
+
+            required: ["name", "email"],
+
+            properties: {
+                name: {
+                    bsonType: "string"
+                },
+
+                email: {
+                    bsonType: "string",
+                    pattern: "^.+@.+\\..+$",
+                    description: "Must be a valid email"
+                },
+
+                age: {
+                    bsonType: "int",
+                    minimum: 18
+                },
+
+                isActive: {
+                    bsonType: "bool"
+                }
+            }
+        }
+    },
+
+    validationAction: "error"
+})
+
+- What is description?
+You can also provide a description for a validation rule.
+
+Example:
+age: {
+    bsonType: "int",
+    minimum: 18,
+    description: "Age must be at least 18"
+}
+
