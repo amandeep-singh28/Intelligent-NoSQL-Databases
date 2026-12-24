@@ -1,0 +1,169 @@
+What is Schema Validation?
+MongoDB is schema-flexible, meaning documents in the same collection don't have to follow one fixed structure.
+
+But sometimes we want to enforce rules.
+
+For example, in a student collection:
+- student_id must be an integer.
+- name must be a string.
+- age must be an integer.
+- course must be a string.
+- cgpa must be a number.
+Schema validation ensures that inserted or updated documents follow the specified rules.
+
+- Important keywords
+Keyword	            Purpose
+$jsonSchema	    Defines validation rules
+bsonType	    Specifies data type
+required	    Makes fields compulsory
+properties	    Defines rules for individual fields
+minimum	        Sets minimum value
+maximum	        Sets maximum value
+enum	        Allows only specified values
+pattern	        Validates strings using a regular expression
+
+- Create a collection with validation
+Let's create validated_students.
+
+db.createCollection("validated_students", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+
+      required: [
+        "student_id",
+        "name",
+        "age",
+        "course"
+      ],
+
+      properties: {
+        student_id: {
+          bsonType: "int"
+        },
+
+        name: {
+          bsonType: "string"
+        },
+
+        age: {
+          bsonType: "int"
+        },
+
+        course: {
+          bsonType: "string"
+        },
+
+        cgpa: {
+          bsonType: "double"
+        }
+      }
+    }
+  },
+
+  validationLevel: "strict",
+  validationAction: "error"
+})
+
+- Validation levels
+MongoDB supports three validation levels:
+
+Level	        Meaning
+strict	    Applies validation to all inserts and updates.
+moderate	Applies validation to new documents and updates to documents that already satisfy validation.
+off	        Disables validation.
+
+Strict is the default validation level.
+
+- Validation actions
+There are two actions in your notes:
+
+Action	Meaning
+error	Rejects documents that fail validation.
+warn	Allows the document but logs a warning.
+
+- Important: minimum, maximum and enum
+Suppose we want these rules:
+- Age must be between 18 and 30.
+- Course must be BTech, BCA or BSc.
+- Marks must be between 0 and 100.
+
+db.createCollection("student_rules_demo", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: ["name", "age", "course", "marks"],
+
+      properties: {
+        name: {
+          bsonType: "string"
+        },
+
+        age: {
+          bsonType: "int",
+          minimum: 18,
+          maximum: 30
+        },
+
+        course: {
+          bsonType: "string",
+          enum: ["BTech", "BCA", "BSc"]
+        },
+
+        marks: {
+          bsonType: "int",
+          minimum: 0,
+          maximum: 100
+        }
+      }
+    }
+  }
+})
+
+- Modify existing validation using collMod
+Suppose we already created validated_students, but now we want to restrict age between 18 and 30.
+
+We can modify its validation rules:
+
+db.runCommand({
+  collMod: "validated_students",
+
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+
+      required: ["student_id", "name", "age", "course"],
+
+      properties: {
+        student_id: {
+          bsonType: "int"
+        },
+
+        name: {
+          bsonType: "string"
+        },
+
+        age: {
+          bsonType: "int",
+          minimum: 18,
+          maximum: 30
+        },
+
+        course: {
+          bsonType: "string"
+        },
+
+        cgpa: {
+          bsonType: "double"
+        }
+      }
+    }
+  },
+
+  validationAction: "error"
+})
+
+collMod = Collection Modification.
+
+It allows us to change the validation configuration of an existing collection.
+
