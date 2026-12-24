@@ -342,3 +342,50 @@ db.skills_validation.insertOne({
   skills: [] # Minimum 1 item is required
 })
 
+Practice Q1
+Create a collection called students_array with these rules:
+- name → string and required.
+- rollNo → integer and required.
+- subjects → array.
+- Minimum 3 subjects.
+- Maximum 6 subjects.
+- Every subject must be a string.
+- marks → array of integers.
+- Every mark must be between 0 and 100.
+
+db.createCollection("students_array", {
+    validator: {
+        $jsonSchema: {
+            bsonType: "object",
+            required: ["name", "rollNo"],
+
+            properties: {
+                name: {
+                    bsonType: "string"
+                },
+
+                rollNo: {
+                    bsonType: "int"
+                },
+
+                subjects: {
+                    bsonType: "array",
+                    minItems: 3,
+                    maxItems: 6,
+                    items: {
+                        bsonType: "string"
+                    }
+                },
+
+                marks: {
+                    bsonType: "array",
+                    items: {
+                        bsonType: "int",
+                        minimum: 0,
+                        maximum: 100
+                    }
+                }
+            }
+        }
+    }
+})
