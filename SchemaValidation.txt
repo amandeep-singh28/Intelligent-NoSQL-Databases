@@ -468,3 +468,45 @@ age: {
     description: "Age must be at least 18"
 }
 
+Practice Set 11 – Pattern Validation
+Q1. Create a collection users_regex with these rules:
+- name → string, required.
+- email → string, required, must follow email pattern.
+- phone → string, must contain exactly 10 digits.
+- age → integer, minimum 18.
+- isActive → boolean.
+
+db.createCollection("users_regex", {
+    validator: {
+        $jsonSchema: {
+            bsonType: "object",
+
+            required: ["name", "email"],
+
+            properties: {
+                name: {
+                    bsonType: "string"
+                },
+
+                email: {
+                    bsonType: "string",
+                    pattern: "^.+@.+\\..+$"
+                },
+
+                phone: {
+                    bsonType: "string",
+                    pattern: "^[0-9]{10}$"
+                },
+
+                age: {
+                    bsonType: "int",
+                    minimum: 18
+                },
+
+                isActive: {
+                    bsonType: "bool"
+                }
+            }
+        }
+    }
+})
