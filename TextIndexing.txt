@@ -348,3 +348,31 @@ db.articles.find({
     "author" : 1
 }
 )
+
+**** Case-sensitive Text Search – $caseSensitive ****
+By default, MongoDB text search is case-insensitive.
+
+But what if we want to match the exact capitalization?
+We use $caseSensitive: true.
+
+Example:
+db.articles.find({
+    $text: {
+        $search: "Coffee",
+        $caseSensitive: true
+    }
+})
+
+Important: Case-sensitive search distinguishes uppercase and lowercase. It doesn't mean an exact phrase search; that is a separate feature.
+
+Using the same articles collection:
+Write a query to find documents containing Coffee, with case sensitivity enabled.
+
+db.articles.find(
+    {
+        "$text" : {
+            "$search" : "Coffee",
+            "$caseSensitive" : true
+        }
+    }
+)
