@@ -194,3 +194,78 @@ db.stores.find({
 })
 
 Yes it returns the same result because by default method is case insensitive only.
+
+**** Text Score - $meta ****
+Suppose we search for coffee. Multiple documents may match, but we want MongoDB to show which document is more relevant to our search.
+
+That's where $meta: "textScore" comes in.
+
+1. Display text relevance score
+db.stores.find(
+    {
+        $text: {
+            $search: "coffee"
+        }
+    },
+    {
+        name: 1,
+        description: 1,
+        score: {
+            $meta: "textScore"
+        }
+    }
+)
+
+Understand the second argument:
+- name: 1 – displays the name.
+- description: 1 – displays the description.
+- $meta: "textScore" – displays the relevance score calculated by MongoDB.
+
+2. Sort by text relevance score (It just sort only in descending order, not in ascending order)
+db.stores.find(
+    {
+        $text: {
+            $search: "coffee"
+        }
+    },
+    {
+        name: 1,
+        score: {
+            $meta: "textScore"
+        }
+    }
+).sort({
+    score: {
+        $meta: "textScore"
+    }
+})
+
+This sorts documents by relevance, with the highest score first.
+
+Write a query that:
+1. Searches for the word coffee.
+2. Displays only name and description.
+3. Displays the text relevance score.
+4. Sorts the results by relevance score in descending order.
+
+db.stores.find(
+    {
+        "$text" : {
+            "$search" : "coffee"
+        }
+    },
+    {
+        "name" : 1,
+        "description" : 1,
+        "_id" : 0,
+        "score" : {
+            "$meta" : "textScore"
+        }
+    }
+).sort(
+    {
+        "score" : {
+            "$meta" : "textScore"
+        }
+    }
+)
