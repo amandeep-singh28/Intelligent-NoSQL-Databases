@@ -1,0 +1,109 @@
+**** Text Indexing ****
+Imagine you have a collection containing 10,000 movie documents.
+
+You want to search for movies containing the word "Train" in their title or description.
+
+Without text indexing, searching through large amounts of text can be inefficient. MongoDB provides Text Indexes to support text-based searches.
+
+- What is a Text Index?
+A text index allows MongoDB to search for words or phrases inside string fields.
+
+For example, consider these documents:
+ID	Name	            Description
+1	Java Hut	    Coffee and cakes
+2	Burger Buns	    Gourmet hamburgers
+3	Coffee Shop	    Just Coffee
+4	Clothes Store	Discount clothing
+5	Java Shopping	Indonesian goods
+6	NYC Coffee Shop	Local NYC coffee
+Suppose we want to search for "coffee" across the name and description fields.
+
+- Creating a Text Index
+Syntax:
+db.collection.createIndex({
+    fieldName: "text"
+})
+
+For our example:
+db.stores.createIndex({
+    name: "text",
+    description: "text"
+})
+
+Here, we're creating a compound text index on two fields.
+- name → Text index.
+- description → Text index.
+Now MongoDB can search both fields using the same text index.
+
+- Searching using $text and $search
+After creating the index, we can search for words.
+
+Syntax:
+db.collection.find({
+    $text: {
+        $search: "searchTerm"
+    }
+})
+
+Example:
+db.stores.find({
+    $text: {
+        $search: "coffee"
+    }
+})
+
+MongoDB searches for "coffee" in both indexed fields: name and description.
+
+- Searching multiple words
+db.stores.find({
+    $text: {
+        $search: "java shop"
+    }
+})
+
+
+Important: By default, multiple words are treated as OR.
+
+It can return documents containing:
+- Java
+- Shop
+- Both Java and Shop
+So, a document doesn't need to contain both words to match.
+
+- Exact Phrase Search
+Suppose we want documents containing the exact phrase "coffee shop".
+
+Use escaped double quotes inside the search string:
+db.stores.find({
+    $text: {
+        $search: "\"coffee shop\""
+    }
+})
+
+This searches for the phrase coffee shop, rather than independently matching either word.
+
+Case-insensitive by default:
+db.stores.find({
+    $text: {
+        $search: "\"COFFEE SHOP\""
+    }
+})
+
+This also matches the phrase regardless of capitalization
+
+- Excluding a Term
+Suppose we want documents containing Java or Shop, but we don't want documents containing Coffee.
+
+Use the minus (-) operator:
+db.stores.find({
+    $text: {
+        $search: "java shop -coffee"
+    }
+})
+
+Here:
+- java → Search term.
+- shop → Search term.
+- -coffee → Exclude documents containing coffee.
+This is useful when you want to filter unwanted words from text searches.
+
