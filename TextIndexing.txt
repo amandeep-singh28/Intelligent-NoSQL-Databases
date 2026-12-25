@@ -107,3 +107,90 @@ Here:
 - -coffee → Exclude documents containing coffee.
 This is useful when you want to filter unwanted words from text searches.
 
+- Data
+db.stores.insertMany([
+  {
+    _id: 1,
+    name: "Java Hut",
+    description: "Coffee and cakes"
+  },
+  {
+    _id: 2,
+    name: "Burger Buns",
+    description: "Gourmet hamburgers"
+  },
+  {
+    _id: 3,
+    name: "Coffee Shop",
+    description: "Just Coffee"
+  },
+  {
+    _id: 4,
+    name: "Clothes Clothes Clothes",
+    description: "Discount clothing"
+  },
+  {
+    _id: 5,
+    name: "Java Shopping",
+    description: "Indonesian goods"
+  },
+  {
+    _id: 6,
+    name: "NYC Coffee Shop",
+    description: "Local NYC coffee"
+  }
+])
+
+Q1. Create a compound text index on name and description.
+
+db.stores.createIndex({
+    "name" : "text",
+    "description" : "text"
+})
+
+Q2. Search for the word coffee.
+
+db.stores.find({
+    "$text" : {
+        "$search" : "coffee"
+    }
+})
+
+Q3. Search for documents containing either java or shop.
+
+db.stores.find({
+    "$text" : {
+        "$search" : "java shop"
+    }
+})
+
+Q4. Search for the exact phrase "coffee shop".
+
+db.stores.find({
+    "$text" : {
+        "$search" : "\"coffee shop\""
+    }
+})
+
+Q5. Search for java and shop, excluding documents containing coffee.
+
+db.stores.find({
+    "$text" : {
+        "$search" : "java shop -coffee"
+    }
+})
+
+Q6. Does searching for COFFEE return the same results as coffee by default? Explain.
+
+db.stores.find({
+    "$text" : {
+        "$search" : "COFFEE"
+    }
+})
+db.stores.find({
+    "$text" : {
+        "$search" : "coffee"
+    }
+})
+
+Yes it returns the same result because by default method is case insensitive only.
