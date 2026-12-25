@@ -269,3 +269,82 @@ db.stores.find(
         }
     }
 )
+
+**** $language ****
+
+What is $language?
+MongoDB allows us to specify the language used for text search.
+
+Why does this matter?
+
+Different languages have different:
+- Stemming rules.
+- Stop words.
+- Word-processing rules.
+For example, English and Spanish handle words differently.
+Syntax
+db.collection.find({
+    $text: {
+        $search: "search_term",
+        $language: "language_code"
+    }
+})
+
+
+Some examples:
+Language	Code
+English	"""english"""
+Spanish	"""es"""
+French	"""fr"""
+German	"""de"""
+
+Practical example from your notes
+First, create a collection with sample data.
+db.articles.insertMany([
+    { _id: 1, subject: "coffee", author: "xyz", views: 50 },
+    { _id: 2, subject: "Coffee Shopping", author: "efg", views: 5 },
+    { _id: 3, subject: "Baking a cake", author: "abc", views: 90 },
+    { _id: 4, subject: "baking", author: "xyz", views: 100 },
+    { _id: 5, subject: "Café Con Leche", author: "abc", views: 200 },
+    { _id: 6, subject: "Сырники", author: "jkl", views: 80 },
+    { _id: 7, subject: "coffee and cream", author: "efg", views: 10 },
+    { _id: 8, subject: "Cafe con Leche", author: "xyz", views: 10 }
+])
+
+Create a text index:
+db.articles.createIndex({
+    subject: "text"
+})
+
+Now search:
+db.articles.find({
+    $text: {
+        $search: "leche",
+        $language: "es"
+    }
+})
+
+Understanding this query:
+- $search: "leche" – searches for the term leche.
+- $language: "es" – applies Spanish text-search rules.
+Here, es represents Spanish.
+
+Using the same articles collection:
+Write a query to:
+1. Search for the word leche.
+2. Use Spanish as the search language.
+3. Display only subject and author.
+4. Hide _id.
+
+db.articles.find({
+    $text: {
+        $search: "leche",
+        $language: "es"
+    }
+},
+{
+    "_id" : 0,
+    "subject" : 1,
+    "author" : 1
+}
+)
