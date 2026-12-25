@@ -444,3 +444,84 @@ db.blog.find(
         }
     }
 )
+
+**** Text Search with Aggregation ****
+
+Now let's combine two concepts you've already learned:
+- $text – searches for matching documents.
+- $group + $sum – calculates total values.
+Example from your notes:
+
+Find the total views of articles containing cake.
+db.articles.aggregate([
+    {
+        $match: {
+            $text: {
+                $search: "cake"
+            }
+        }
+    },
+    {
+        $group: {
+            _id: null,
+            views: {
+                $sum: "$views"
+            }
+        }
+    }
+])
+
+Write an aggregation query to:
+1. Search for articles containing coffee.
+2. Calculate the total views of matching articles.
+3. Store the calculated result in a field named totalViews.
+
+db.articles.aggregate([
+    {
+        "$match" : {
+            "$text" : {
+                "$search" : "coffee"
+            }
+        }
+    },
+    {
+        "$group" : {
+            "_id" : "null",
+            "Total Views" : {
+                "$sum" : "$views"
+            }
+        }
+    }
+])
+
+Q12 – Advanced Text Search Challenge
+We'll use our existing articles collection. No additional dataset required.
+
+Task: Write a query that:
+1. Searches for articles containing either coffee or cake.
+2. Displays only subject and views.
+3. Displays the text relevance score using $meta.
+4. Sorts results by relevance score in descending order.
+5. Returns only the top 2 documents.
+
+db.articles.find(
+    {
+        "$text" : {
+            "$search" : "coffee cake"
+        }
+    },
+    {
+        "_id" : 0,
+        "subject" : 1,
+        "views" : 1,
+        "score" : {
+            "$meta" : "score"
+        }
+    }
+).sort(
+    {
+        "score" : {
+            "$meta" : "score"
+        }
+    }
+).limit(2)
