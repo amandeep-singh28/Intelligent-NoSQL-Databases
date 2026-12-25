@@ -75,3 +75,85 @@ main().catch(console.error);
     node server.js
 
 
+**** Mongoose ****
+What is Mongoose?
+Mongoose is an ODM (Object Data Modeling) library for MongoDB and Node.js.
+
+In simple words:
+- MongoDB stores data in collections and documents.
+- Node.js lets us write JavaScript applications.
+- Mongoose acts as a bridge between Node.js and MongoDB.
+
+Step 1: Import Mongoose
+const mongoose = require('mongoose');
+
+- require() imports a module in Node.js.
+- mongoose gives us methods to connect to MongoDB, define schemas and create models.
+
+Step 2: Connect to MongoDB Atlas
+async function main() {
+    await mongoose.connect(process.env.MONGODB_URI);
+    console.log("MongoDB Connected Successfully");
+}
+
+Here:
+- mongoose.connect() establishes a database connection.
+- async/await helps us handle asynchronous operations.
+- process.env.MONGODB_URI reads the connection string from an environment variable.
+
+Step 3: Create a Schema
+const studentSchema = new mongoose.Schema({
+    name: String,
+    age: Number,
+    city: String,
+    course: String,
+    marks: Number
+});
+
+Schema defines the structure of documents.
+
+Step 4: Create a Model
+const Student = mongoose.model("Student", studentSchema);
+
+
+This is very important!
+- Schema defines the structure.
+- Model provides methods to interact with the collection.
+For example, Student lets us insert, retrieve, update and delete student records.
+
+By default, Mongoose maps the model name Student to the collection students.
+
+Step 5: Insert data
+await Student.insertMany([
+    {
+        name: "Amandeep",
+        age: 22,
+        city: "Haridwar",
+        course: "Data Science",
+        marks: 90
+    },
+    {
+        name: "Ranveer",
+        age: 19,
+        city: "Jalandhar",
+        course: "BBA",
+        marks: 85
+    }
+]);
+
+
+insertMany() inserts multiple documents into the collection.
+
+Step 6: Retrieve and close connection
+const data = await Student.find();
+
+console.log("Student records:");
+console.log(data);
+
+await mongoose.connection.close();
+
+
+- Student.find() retrieves student documents.
+- console.log() displays the records.
+- mongoose.connection.close() closes the database connection.
+
