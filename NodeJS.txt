@@ -1,0 +1,77 @@
+Firstly connect to your CLUSTER(Atlas)
+cd /d "E:\Intelligent NoSQL Databases"
+mkdir mongodb_node_project
+cd mongodb_node_project
+npm init -y
+
+### Save this as server.js on notepad
+
+const mongoose = require('mongoose');
+// Connect to MongoDB
+async function main() {
+    await mongoose.connect(process.env.MONGODB_URI).then(() => {
+        console.log("MongoDB Connected Successfully");
+    }).catch((error) => {
+        console.log("Connection Error:", error);
+    })
+
+    const studentSchema = new mongoose.Schema({
+        name: String,
+        age: Number,
+        city: String,
+        course: String,
+        marks: Number
+    });
+    console.log("Student Schema Created")
+
+    // create model
+    const Student = mongoose.model("Student", studentSchema)
+    console.log("Student Model Created");
+
+    // insert data
+    await Student.insertMany([
+        {
+            name: "Amandeep",
+            age: 22,
+            city: "Haridwar",
+            course: "Data Science",
+            marks: 90
+        },
+        {
+            name : "Ranveer",
+            age : 19,
+            city : "Jalandhar",
+            course : "BBA",
+            marks : 85
+        },
+        {
+            name : "Kunal Gupta",
+            age : 21,
+            city : "Shimla",
+            course : "AI and ML",
+            marks : 89
+        },
+        {
+            name : "Yash Rawat",
+            age : 21,
+            city : "Chamoli",
+            course : "Cyber Security",
+            marks : 89
+        }
+    ])
+
+    // Display record
+    const data = await Student.find();
+    console.log("Student records:");
+    console.log(data);
+
+    await mongoose.connection.close();
+}
+main().catch(console.error);
+
+- Than run this command on CMD
+    npm install mongoose
+- Than RUN this to check whether ATLAS is connected or not
+    node server.js
+
+
