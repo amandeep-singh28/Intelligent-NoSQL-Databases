@@ -376,3 +376,71 @@ db.articles.find(
         }
     }
 )
+
+**** Wildcard Text Index - $** ****
+Suppose a document has multiple fields:
+{
+    content: "I love coffee",
+    about: "beverage",
+    keywords: ["coffee", "drinks"]
+}
+
+Normally, we create a text index on specific fields.
+
+But what if we want to search across all string fields without individually specifying each field?
+
+We use a wildcard text index:
+db.blog.createIndex({
+    "$**": "text"
+})
+
+This creates a text index across all eligible string fields in the documents.
+
+- Data
+db.blog.insertMany([
+    {
+        _id: 1,
+        content: "This morning I had a cup of coffee.",
+        about: "beverage",
+        keywords: ["coffee"]
+    },
+    {
+        _id: 2,
+        content: "Who likes chocolate ice cream for dessert?",
+        about: "food",
+        keywords: ["poll"]
+    },
+    {
+        _id: 3,
+        content: "My favorite flavors are strawberry and coffee",
+        about: "ice cream",
+        keywords: ["food", "dessert"]
+    }
+])
+
+- Create the wildcard text index:
+
+db.blog.createIndex({
+    "$**": "text"
+})
+
+
+- Now search:
+
+db.blog.find({
+    $text: {
+        $search: "coffee"
+    }
+})
+
+MongoDB can find coffee across the indexed string fields.
+
+Write a query to search for the word chocolate across all eligible string fields using the wildcard text index.
+
+db.blog.find(
+    {
+        "$text" : {
+            "$search" : "chocolate"
+        }
+    }
+)
