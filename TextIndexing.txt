@@ -525,3 +525,187 @@ db.articles.find(
         }
     }
 ).limit(2)
+
+
+**** Final Practice Test – Text Indexing ****
+- Data
+db.quotes.insertMany([
+    {
+        _id: 1,
+        quote: "La suerte protege a los audaces."
+    },
+    {
+        _id: 2,
+        quote: "Nada hay más surrealista que la realidad."
+    },
+    {
+        _id: 3,
+        quote: "Es este un puñal que veo delante de mí?"
+    },
+    {
+        _id: 4,
+        quote: "Nunca dejes que la realidad te estropee una buena historia."
+    }
+])
+
+db.quotes.createIndex(
+    {"name" : "text"}
+)
+
+Q1. Case-sensitive exact phrase search
+Write a query to find documents containing the exact phrase:
+
+Café Con Leche
+
+Requirements:
+1. Use the articles collection.
+2. Search for the exact phrase.
+3. Enable case sensitivity.
+4. Display only subject and author.
+5. Hide _id.
+
+db.articles.find(
+    {
+        "$text" : {
+            "$search" : "\"Café Con Leche\"",
+            "$caseSensitive" : true
+        }
+    },
+    {
+        "_id" : 0,
+        "subject" : 1,
+        "author" : 1
+    }
+)
+
+Q2. Multiple exact phrases (OR)
+Using the articles collection, write a query to find documents containing either:
+- Exact phrase Café Con Leche
+- Exact phrase coffee and cream
+Requirements:
+1. Use $text and $search.
+2. Search for either exact phrase.
+3. Display subject and views.
+4. Hide _id.
+
+db.articles.find(
+    {
+        "$text" : {
+            "$search" : "\"Café Con Leche\" \"coffee and cream\"",
+        }
+    },
+    {
+        "_id" : 0,
+        "subject" : 1,
+        "views" : 1
+    }
+)
+
+Q3. Text Search with additional conditions
+Using the articles collection, write a query to find documents that:
+1. Contain either coffee or cake.
+2. Have views greater than 20.
+3. Display only subject and views.
+4. Hide _id.
+
+db.articles.find(
+    {
+        "$text" : {
+            "$search" : "coffee cake"
+        },
+        "views" : {
+            "$gt" : 20
+        }
+    },
+    {
+        "_id" : 0,
+        "subject" : 1,
+        "views" : 1
+    }
+)
+
+Q4. Text Search + Relevance Score + Additional Filter
+Using articles, write a query that:
+1. Searches for coffee or cake.
+2. Filters documents where views are greater than 10.
+3. Displays subject, views, and text relevance score.
+4. Sorts by text relevance in descending order.
+5. Returns only the top 2 documents.
+
+db.articles.find(
+    {
+        "$text" : {
+            "$search" : "coffee cake"
+        },
+        "views" : {
+            "$gt" : 10
+        }
+    },
+    {
+        "_id" : 0,
+        "subject" : 1,
+        "views" : 1,
+        "textScore" : {
+            "$meta" : "textScore"
+        }
+    }
+).sort(
+    {
+        "textScore" : {
+            "$meta" : "textScore"
+        }
+    }
+).limit(2)
+
+Q5. Excluding a term with an additional condition
+Using the articles collection, write a query to:
+1. Search for coffee or cake.
+2. Exclude documents containing cream.
+3. Find documents with views greater than 20.
+4. Display only subject and views.
+5. Hide _id.
+
+db.articles.find(
+    {
+        "$text" : {
+            "$search" : "coffee cake -cream"
+        },
+        "views" : {
+            "$gt" : 20
+        }
+    },
+    {
+        "subject" : 1,
+        "views" : 1,
+        "_id" : 0
+    }
+)
+
+Q10. Wildcard Text Index + Projection
+Using the existing blog collection:
+1. Search for the word "coffee" across all eligible string fields.
+2. Display only content and about.
+3. Hide _id.
+4. Sort the results by relevance score in descending order.
+
+db.blog.find(
+    {
+        "$text" : {
+            "$search" : "coffee"
+        }
+    },
+    {
+        "_id" : 0,
+        "content" : 1,
+        "about" : 1,
+        "textScore" : {
+            "$meta" : "textScore"
+        }
+    }
+).sort(
+    {
+        "textScore" : {
+            "$meta" : "textScore"
+        }
+    }
+)
